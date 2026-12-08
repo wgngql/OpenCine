@@ -127,6 +127,8 @@ final class MonitorSettingsCompositionTests: XCTestCase {
             published(borrowed: true, support: support, information: information),
             published(borrowed: false, support: support, information: information)] {
             XCTAssertNil(original.languageSelection)
+            XCTAssertFalse(original.localizesPhaseLabels)
+            XCTAssertTrue(original.withLocalizedPhaseLabels().localizesPhaseLabels)
             let configured = original.withLanguageSelection(options: ["English", chinese], selection: selection)
             let language = try XCTUnwrap(configured.languageSelection)
             XCTAssertEqual(language.options, ["English", chinese])

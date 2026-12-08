@@ -7,13 +7,15 @@ public struct MonitorConnectionSettings: View {
     private let transportHelp: String
     private let phase: String
     private let phaseHelp: String
+    private let localizesPhase: Bool
     private let network: String?
     private let networkHelp: String
 
     public init(transport: String, transportHelp: String, phase: String, phaseHelp: String,
-        network: String? = nil, networkHelp: String = "") {
+        network: String? = nil, networkHelp: String = "", localizesPhase: Bool = false) {
         self.transport = transport; self.transportHelp = transportHelp
         self.phase = phase; self.phaseHelp = phaseHelp
+        self.localizesPhase = localizesPhase
         self.network = network; self.networkHelp = networkHelp
     }
 
@@ -23,7 +25,11 @@ public struct MonitorConnectionSettings: View {
                 MonitorSettingsValueText(value: transport)
             }
             MonitorSettingsInlineRow(title: "Phase", help: phaseHelp) {
-                MonitorSettingsValueText(localizedValue: phase)
+                Group {
+                    if localizesPhase { MonitorSettingsValueText(localizedValue: phase) }
+                    else { MonitorSettingsValueText(value: phase) }
+                }
+                .accessibilityIdentifier("monitor.connection.phase")
             }
             if let network {
                 MonitorSettingsInlineRow(title: "Camera Wi-Fi", help: networkHelp) {

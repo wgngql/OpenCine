@@ -480,6 +480,7 @@ public struct MonitorOperatorSettingsConfiguration<Looks: MonitorLookProvider> {
     private(set) var liveStream: LiveStreamCoordinator?
     /// Optional host-owned language selection. Labels are native language names, not catalog keys.
     private(set) var languageSelection: (options: [String], selection: Binding<String>)? = nil
+    private(set) var localizesPhaseLabels = false
 
     var assist: MonitorAssistState<Looks> { assistSource.state }
 
@@ -502,6 +503,13 @@ public struct MonitorOperatorSettingsConfiguration<Looks: MonitorLookProvider> {
         precondition(options.count == 2, "Language selection requires two native language names")
         var copy = self
         copy.languageSelection = (options, selection)
+        return copy
+    }
+
+    /// Opts in only when both phase fields are operator copy, never camera identities.
+    public func withLocalizedPhaseLabels() -> Self {
+        var copy = self
+        copy.localizesPhaseLabels = true
         return copy
     }
 

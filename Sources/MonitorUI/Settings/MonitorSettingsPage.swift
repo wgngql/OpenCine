@@ -13,6 +13,7 @@ public struct MonitorSettingsPage<Rows: View>: View {
     private let tabSpacing: CGFloat
     private let isLive: Bool
     private let phaseLabel: String
+    private let localizesPhase: Bool
     private let sharingSubtitle: String?
     private let sharingRail: String?
     private let scrollOffsets: Binding<[MonitorSettingsTab: CGFloat]>?
@@ -25,7 +26,7 @@ public struct MonitorSettingsPage<Rows: View>: View {
     public init(
         safeArea: EdgeInsets, brand: String, selection: Binding<MonitorSettingsTab>,
         tabs: [MonitorSettingsTab] = MonitorSettingsTab.allCases, tabSpacing: CGFloat = 6,
-        isLive: Bool, phaseLabel: String, sharingSubtitle: String? = nil,
+        isLive: Bool, phaseLabel: String, localizesPhase: Bool = false, sharingSubtitle: String? = nil,
         sharingRail: String? = nil, scrollOffsets: Binding<[MonitorSettingsTab: CGFloat]>? = nil,
         feedback: @escaping () -> Void = {}, onClose: @escaping () -> Void,
         disconnect: @escaping () -> Void,
@@ -33,6 +34,7 @@ public struct MonitorSettingsPage<Rows: View>: View {
     ) {
         self.safeArea = safeArea; self.brand = brand; self._selection = selection
         self.tabs = tabs; self.tabSpacing = tabSpacing; self.isLive = isLive; self.phaseLabel = phaseLabel
+        self.localizesPhase = localizesPhase
         self.sharingSubtitle = sharingSubtitle; self.sharingRail = sharingRail
         self.scrollOffsets = scrollOffsets; self.feedback = feedback
         self.onClose = onClose; self.disconnect = disconnect; self.rows = rows
@@ -89,8 +91,10 @@ public struct MonitorSettingsPage<Rows: View>: View {
                     Text(LocalizedStringKey(isLive ? "Active link" : "No camera connected"))
                         .font(MonitorTheme.font(11.5, weight: .semibold))
                         .foregroundStyle(MonitorTheme.text)
-                    Text(LocalizedStringKey(phaseLabel)).font(MonitorTheme.font(9))
+                    (localizesPhase ? Text(LocalizedStringKey(phaseLabel)) : Text(verbatim: phaseLabel))
+                        .font(MonitorTheme.font(9))
                         .foregroundStyle(MonitorTheme.muted).lineLimit(1)
+                        .accessibilityIdentifier("monitor.settings.phase")
                 }
                 Spacer(minLength: 0)
             }

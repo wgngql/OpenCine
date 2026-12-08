@@ -149,6 +149,7 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
         let hasLibrary = library != nil
         return MonitorSettingsPage(safeArea: safeArea, brand: brand, selection: selectedTab,
             tabs: source.tabs(library: hasLibrary), isLive: source.isLive, phaseLabel: source.phase,
+            localizesPhase: source.localizesPhaseLabels,
             sharingSubtitle: source.sharingSubtitle, scrollOffsets: scrollOffsets, feedback: source.feedback,
             onClose: source.close, disconnect: source.disconnect) { tab in
             ForEach(source.rows(tab, library: hasLibrary), id: \.self) { row($0, source) }
@@ -199,7 +200,8 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
             } else { MonitorSettingsLinkHealthCard(isLive: source.isLive, signalBars: link.signalBars).monitorFullWidthCard() }
         case .connection:
             MonitorConnectionSettings(transport: link.transport, transportHelp: link.transportHelp,
-                phase: link.phase, phaseHelp: link.phaseHelp, network: link.network, networkHelp: link.networkHelp)
+                phase: link.phase, phaseHelp: link.phaseHelp, network: link.network, networkHelp: link.networkHelp,
+                localizesPhase: source.localizesPhaseLabels)
         case .processing:
             if let group = link.processing?.group { MonitorSettingsSourceGroups(groups: [group]) }
         case .savedCameras:

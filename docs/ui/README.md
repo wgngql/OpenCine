@@ -25,6 +25,9 @@ optionally adds a two-option native-name picker to System. It owns no preference
 or app-root identity; the host supplies a binding and persists its locale. The
 row is absent by default. The current OpenPocketCine fork supplies English and
 Simplified Chinese; Android and other hosts keep their current behavior.
+Phase fields remain verbatim unless the host explicitly calls
+`withLocalizedPhaseLabels()`. Shared-scene phases can contain camera identities,
+so they must not opt in to semantic translation.
 
 Module names are the donor's (`MonitorPresentation`, `MonitorUI`) so the first adoption is a
 dependency swap, not an import rename.

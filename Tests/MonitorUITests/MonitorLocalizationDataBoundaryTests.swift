@@ -12,6 +12,50 @@ import XCTest
 /// The package-only runner has no app catalog and cannot exercise this contract.
 @MainActor
 final class MonitorLocalizationDataBoundaryTests: XCTestCase {
+    func testSettingsPhaseIdentityIsVerbatimUnlessExplicitlyLocalized() async throws {
+        guard let path = Bundle.main.path(forResource: "zh-Hans", ofType: "lproj") else {
+            throw XCTSkip("Requires a bilingual app host with the main-bundle zh-Hans catalog")
+        }
+        let chinese = try XCTUnwrap(Bundle(path: path))
+        XCTAssertEqual(chinese.localizedString(forKey: "Continue", value: nil, table: nil), "\u{7ee7}\u{7eed}")
+        let runtime = await HostedAccessibility.awaitRuntime()
+        try XCTSkipUnless(runtime, "The native hosted accessibility runtime must be active")
+        for localizes in [false, true] {
+            let content = MonitorSettingsPage(
+                safeArea: .init(), brand: "SIMULATED", selection: .constant(.link), tabs: [.link],
+                isLive: true, phaseLabel: "Continue", localizesPhase: localizes,
+                onClose: {}, disconnect: {}) { _ in
+                    MonitorConnectionSettings(transport: "SIMULATED", transportHelp: "",
+                        phase: "Continue", phaseHelp: "", localizesPhase: localizes)
+                }
+                .environment(\.locale, Locale(identifier: "zh-Hans"))
+            let host = UIHostingController(rootView: content)
+            let window: UIWindow
+            if let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first {
+                window = UIWindow(windowScene: scene)
+                window.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+            } else {
+                window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+            }
+            window.rootViewController = host
+            window.makeKeyAndVisible()
+            host.view.frame = window.bounds
+            defer { window.isHidden = true; window.rootViewController = nil }
+            let expected = localizes ? "\u{7ee7}\u{7eed}" : "Continue"
+            let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                MainActor.assumeIsolated {
+                    host.view.layoutIfNeeded()
+                    let leaves = HostedAccessibility.leaves(in: host.view)
+                    return ["monitor.settings.phase", "monitor.connection.phase"].allSatisfy { identifier in
+                        leaves.contains { HostedAccessibility.identifier($0) == identifier && $0.accessibilityLabel == expected }
+                    }
+                }
+            }, object: nil)
+            let result = await XCTWaiter.fulfillment(of: [visible], timeout: 5)
+            XCTAssertEqual(result, .completed, "Both phase fields must preserve their declared data boundary")
+        }
+    }
+
     func testChineseLocaleTranslatesActionsButNotCameraNamesNetworksOrOptions() async throws {
         guard let path = Bundle.main.path(forResource: "zh-Hans", ofType: "lproj") else {
             throw XCTSkip("Requires a bilingual app host with the main-bundle zh-Hans catalog")
