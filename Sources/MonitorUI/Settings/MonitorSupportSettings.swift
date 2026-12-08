@@ -61,19 +61,19 @@ public struct MonitorSupportSettings: View {
                 showTopDivider: false) {
                 MonitorSettingsActionPill(title: reportActionTitle, action: report)
                     .accessibilityIdentifier("support.report.open")
-                    .accessibilityLabel(reportTitle)
+                    .accessibilityLabel(Text(LocalizedStringKey(reportTitle)))
             }
             ForEach(actions) { action in
                 MonitorSettingsInlineRow(title: action.title, help: action.help) {
                     MonitorSettingsActionPill(title: action.actionTitle, action: action.action)
                         .accessibilityIdentifier(action.id)
-                        .accessibilityLabel(action.accessibilityLabel)
+                        .accessibilityLabel(Text(LocalizedStringKey(action.accessibilityLabel)))
                         .disabled(!action.enabled)
                 }
             }
             if let status {
                 MonitorSettingsInlineRow(title: "Report status", help: status.detail) {
-                    MonitorSettingsValueText(value: status.label)
+                    MonitorSettingsValueText(localizedValue: status.label)
                 }
                 if let id = status.id {
                     MonitorSettingsInlineRow(title: "Report ID", help: "Use this ID if you follow up.") {
@@ -94,7 +94,7 @@ public struct MonitorSupportSettings: View {
                         }
                 } else {
                     MonitorSettingsInlineRow(title: "Automatic error reports", help: unavailableHelp) {
-                        MonitorSettingsValueText(value: "Off")
+                        MonitorSettingsValueText(localizedValue: "Off")
                     }
                 }
             }
@@ -135,7 +135,7 @@ public struct MonitorDiagnosticSettings: View {
             }
             .buttonStyle(.plain).foregroundStyle(MonitorTheme.text)
             .accessibilityIdentifier("support.diagnostics.disclosure")
-            .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+            .accessibilityValue(Text(LocalizedStringKey(expanded ? "Expanded" : "Collapsed")))
             if expanded {
                 MonitorSettingsInlineRow(title: "Save diagnostic report", help: "Keep a copy or share it with support.") {
                     MonitorSettingsActionPill(title: "Save", action: save)

@@ -26,6 +26,7 @@
         private let compact: Bool
         private let stacked: Bool
         private let title: (Value) -> String
+        private var localizesTitle = false
         private let onSelectionFeedback: () -> Void
 
         public init(
@@ -41,6 +42,14 @@
             self.onSelectionFeedback = onSelectionFeedback
         }
 
+        init(options: [Value], selection: Binding<Value>, compact: Bool = false,
+            stacked: Bool = false, localizedTitle: @escaping (Value) -> String,
+            onSelectionFeedback: @escaping () -> Void = {}) {
+            self.init(options: options, selection: selection, compact: compact, stacked: stacked,
+                title: localizedTitle, onSelectionFeedback: onSelectionFeedback)
+            self.localizesTitle = true
+        }
+
         /// SwiftUI may materialize ForEach rows on AsyncRenderer. Snapshot all
         /// bindings and supplied labels here, before entering that deferred path.
         var rows:
@@ -51,6 +60,7 @@
                 MonitorSegmentButton(
                     title: title(option), active: option == selected,
                     compact: compact, stacked: stacked, appearance: appearance,
+                    localizesTitle: localizesTitle,
                     action: {
                         guard option != selection else { return }
                         onSelectionFeedback()
@@ -80,12 +90,14 @@
         nonisolated let compact: Bool
         nonisolated let stacked: Bool
         nonisolated let appearance: MonitorSegmentedAppearance
+        nonisolated let localizesTitle: Bool
         let action: @MainActor () -> Void
         @Environment(\.monitorHDRChromeGain) private var hdrGain
 
         nonisolated init(
             title: String, active: Bool, compact: Bool, stacked: Bool,
             appearance: MonitorSegmentedAppearance = .page,
+            localizesTitle: Bool = false,
             action: @escaping @MainActor () -> Void
         ) {
             self.title = title
@@ -93,12 +105,13 @@
             self.compact = compact
             self.stacked = stacked
             self.appearance = appearance
+            self.localizesTitle = localizesTitle
             self.action = action
         }
 
         var body: some View {
             Button(action: action) {
-                Text(title)
+                (localizesTitle ? Text(LocalizedStringKey(title)) : Text(verbatim: title))
                     .font(
                         MonitorTheme.font(stacked ? 12 : 11, weight: active ? .semibold : .medium)
                     )
@@ -124,7 +137,7 @@
                     .animation(.easeOut(duration: MonitorMotion.colorDuration), value: active)
             }
             .buttonStyle(MonitorButtonStyle())
-            .accessibilityLabel(title)
+            .accessibilityLabel(localizesTitle ? Text(LocalizedStringKey(title)) : Text(verbatim: title))
             .accessibilityAddTraits(active ? [.isSelected] : [])
         }
     }

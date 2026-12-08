@@ -119,6 +119,35 @@ final class MonitorSettingsCompositionTests: XCTestCase {
 
     // MARK: Contracts
 
+    func testLanguageSelectionIsOptionalAndPreservesExistingRowsAndHostBinding() throws {
+        var selected = "English"
+        let selection = Binding(get: { selected }, set: { selected = $0 })
+        let chinese = "\u{7b80}\u{4f53}\u{4e2d}\u{6587}"
+        for original in [typed(support: support, information: information),
+            published(borrowed: true, support: support, information: information),
+            published(borrowed: false, support: support, information: information)] {
+            XCTAssertNil(original.languageSelection)
+            XCTAssertFalse(original.localizesPhaseLabels)
+            XCTAssertTrue(original.withLocalizedPhaseLabels().localizesPhaseLabels)
+            let configured = original.withLanguageSelection(options: ["English", chinese], selection: selection)
+            let language = try XCTUnwrap(configured.languageSelection)
+            XCTAssertEqual(language.options, ["English", chinese])
+            XCTAssertEqual(language.selection.wrappedValue, selected)
+            language.selection.wrappedValue = chinese
+            XCTAssertEqual(selected, chinese)
+            XCTAssertNil(original.languageSelection, "The modifier leaves the original configuration unchanged")
+            for tab in MonitorSettingsTab.allCases {
+                XCTAssertEqual(configured.rows(tab, library: true).filter { $0 != .language },
+                    original.rows(tab, library: true))
+                XCTAssertEqual(configured.rows(tab, library: true).contains(.language), tab == .system)
+            }
+        }
+        let otherwiseAbsent = typed(support: nil, information: nil)
+            .withLanguageSelection(options: ["English", chinese], selection: selection)
+        XCTAssertEqual(otherwiseAbsent.rows(.system, library: false), [.language])
+        XCTAssertTrue(otherwiseAbsent.tabs(library: false).contains(.system))
+    }
+
     func testEveryPublishedFormGivesTheTypedFormsTabsRowsAndHelp() {
         let typed = typed(support: support, information: information)
         for published in [published(borrowed: false, support: support, information: information),

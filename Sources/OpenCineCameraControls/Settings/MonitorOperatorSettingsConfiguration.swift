@@ -451,7 +451,7 @@ enum MonitorSettingsRow: String, Hashable, Sendable {
     case cameraPresets, gyro, safety, input, gimbal, joystick, controller
     case hdrPanel, displaySections
     case gyroLogs, account, cache
-    case support, diagnosticOptions, projectLegal, information
+    case language, support, diagnosticOptions, projectLegal, information
 }
 
 /// Values and coherent optional domains for the complete common settings owner.
@@ -478,6 +478,9 @@ public struct MonitorOperatorSettingsConfiguration<Looks: MonitorLookProvider> {
     private(set) var cameraPresets: CameraSettingsPresetsModel?
     /// Live streaming, last on the Sharing tab.
     private(set) var liveStream: LiveStreamCoordinator?
+    /// Optional host-owned language selection. Labels are native language names, not catalog keys.
+    private(set) var languageSelection: (options: [String], selection: Binding<String>)? = nil
+    private(set) var localizesPhaseLabels = false
 
     var assist: MonitorAssistState<Looks> { assistSource.state }
 
@@ -492,6 +495,21 @@ public struct MonitorOperatorSettingsConfiguration<Looks: MonitorLookProvider> {
     public func withLiveStream(_ coordinator: LiveStreamCoordinator?) -> Self {
         var copy = self
         copy.liveStream = coordinator
+        return copy
+    }
+
+    /// Adds a two-language selector to System without owning the host's language preference.
+    public func withLanguageSelection(options: [String], selection: Binding<String>) -> Self {
+        precondition(options.count == 2, "Language selection requires two native language names")
+        var copy = self
+        copy.languageSelection = (options, selection)
+        return copy
+    }
+
+    /// Opts in only when both phase fields are operator copy, never camera identities.
+    public func withLocalizedPhaseLabels() -> Self {
+        var copy = self
+        copy.localizesPhaseLabels = true
         return copy
     }
 
@@ -619,7 +637,7 @@ public struct MonitorOperatorSettingsConfiguration<Looks: MonitorLookProvider> {
             let libraryCache = library && libraryCacheOriginals != nil
             return (gyro == nil ? [] : [.gyroLogs]) + (account == nil ? [] : [.account]) + (cache == nil && !libraryCache ? [] : [.cache])
         case .system:
-            var rows: [MonitorSettingsRow] = []
+            var rows: [MonitorSettingsRow] = languageSelection == nil ? [] : [.language]
             if let support {
                 rows.append(.support)
                 if support.showsDiagnosticOptions { rows.append(.diagnosticOptions) }

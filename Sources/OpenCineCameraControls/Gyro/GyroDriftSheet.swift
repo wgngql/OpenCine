@@ -19,11 +19,11 @@
                     .foregroundStyle(GyroPalette.orange)
                     .accessibilityHidden(true)
                 VStack(spacing: 6) {
-                    Text(GyroCopy.driftTitle)
+                    Text(LocalizedStringKey(GyroCopy.driftTitle))
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(.white)
                         .accessibilityAddTraits(.isHeader)
-                    Text(GyroCopy.driftQuestion)
+                    Text(LocalizedStringKey(GyroCopy.driftQuestion))
                         .font(.system(size: 15))
                         .foregroundStyle(GyroPalette.body)
                 }

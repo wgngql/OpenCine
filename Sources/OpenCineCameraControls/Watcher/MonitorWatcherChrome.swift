@@ -98,10 +98,10 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
         .onChange(of: value.context, initial: true) { _, context in interaction.update(context: context, clean: clean) }
         .onChange(of: clean) { _, clean in interaction.update(context: value.context, clean: clean) }
         .onDisappear { interaction.cancel() }
-        .confirmationDialog(value.context.recording ? "Stop recording?" : "Start recording?",
+        .confirmationDialog(LocalizedStringKey(value.context.recording ? "Stop recording?" : "Start recording?"),
             isPresented: Binding(get: { interaction.pendingRecording != nil }, set: { if !$0 { interaction.cancel() } }),
             titleVisibility: .visible) {
-            Button(value.context.recording ? "Stop recording" : "Start recording") {
+            Button(LocalizedStringKey(value.context.recording ? "Stop recording" : "Start recording")) {
                 if let command = interaction.confirmRecording(context: value.context) { send(command) }
             }
         }
@@ -112,7 +112,7 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
             VStack(alignment: .leading, spacing: 2) {
                 Text(value.hostTitle).font(MonitorTheme.font(13, weight: .semibold)).lineLimit(1)
                 if !clean {
-                    Text(value.receivedFPS.map { "WATCHING · \($0) fps" } ?? "WATCHING")
+                    Text(value.receivedFPS.map { LocalizedStringKey("WATCHING · \($0) fps") } ?? LocalizedStringKey("WATCHING"))
                         .font(MonitorTheme.font(10, weight: .medium)).foregroundStyle(Palette.text.opacity(0.65))
                 }
             }
@@ -121,7 +121,7 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
                 HStack(spacing: 5) { Circle().fill(Palette.rec).frame(width: 7, height: 7); Text("REC") }
                     .foregroundStyle(Palette.rec).accessibilityLabel("Camera recording")
             }
-            Button(clean ? "Controls" : "Clean view") { interaction.cancel(); clean.toggle() }
+            Button(LocalizedStringKey(clean ? "Controls" : "Clean view")) { interaction.cancel(); clean.toggle() }
         }
         .font(MonitorTheme.font(12, weight: .semibold)).foregroundStyle(Palette.text)
         .padding(.horizontal, 12).padding(.vertical, 9).monitorGlass(in: Capsule())
@@ -131,7 +131,7 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
             HStack(spacing: 16) {
                 ForEach(value.readings) { reading in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(reading.id).font(MonitorTheme.font(8, weight: .medium)).foregroundStyle(Palette.text.opacity(0.65))
+                        Text(LocalizedStringKey(reading.id)).font(MonitorTheme.font(8, weight: .medium)).foregroundStyle(Palette.text.opacity(0.65))
                         Text(reading.value ?? "--").font(MonitorTheme.font(12, weight: .semibold)).foregroundStyle(Palette.text)
                     }
                 }
@@ -140,7 +140,7 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
     }
     private func connectionNotice(_ notice: MonitorWatcherNotice) -> some View {
         VStack(spacing: 10) {
-            Text(notice.message).multilineTextAlignment(.center)
+            Text(LocalizedStringKey(notice.message)).multilineTextAlignment(.center)
             if notice.canChooseFeed { Button("Choose a feed") { send(.chooseFeed) }.buttonStyle(StartupFilledButtonStyle()) }
         }.font(MonitorTheme.font(14, weight: .medium)).foregroundStyle(Palette.text)
             .padding(14).background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 12))
@@ -148,12 +148,12 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
     private var controls: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
-                Text(value.context.canControl ? "CONTROL · YOU" : "CONTROL · \(value.holderName)")
+                Text(value.context.canControl ? LocalizedStringKey("CONTROL · YOU") : LocalizedStringKey("CONTROL · \(value.holderName)"))
                     .font(MonitorTheme.font(10, weight: .semibold))
                     .foregroundStyle(value.context.canControl ? Palette.accent : Palette.text.opacity(0.65))
                 if value.context.canControl {
                     ForEach(value.settings) { setting in
-                        Menu(setting.title) {
+                        Menu(LocalizedStringKey(setting.title)) {
                             ForEach(setting.choices) { choice in
                                 Button(choice.title) { send(.set(value.context, setting.id, choice.id)) }
                             }
@@ -162,7 +162,7 @@ public struct MonitorWatcherChrome<Palette: LiveChromePalette, Tools: View>: Vie
                     MonitorWatcherControlKey(title: "Release", prominent: false, palette: palette) {
                         interaction.cancel(); send(.releaseControl)
                     }
-                    Button(value.context.recording ? "Stop REC" : "REC") {
+                    Button(LocalizedStringKey(value.context.recording ? "Stop REC" : "REC")) {
                         if let command = interaction.requestRecording(context: value.context, confirm: confirmRecording) { send(command) }
                     }.foregroundStyle(Palette.rec)
                 } else if value.canRequestControl {

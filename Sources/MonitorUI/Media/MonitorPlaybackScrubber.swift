@@ -122,7 +122,7 @@
             }
             .onDisappear { cancelEditing(.disappeared) }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(MonitorPlaybackCopy.position)
+            .accessibilityLabel(Text(LocalizedStringKey(MonitorPlaybackCopy.position)))
             .accessibilityValue(MonitorPlaybackCopy.positionValue(seconds: progress))
             .accessibilityAdjustableAction { direction in
                 let target = min(duration, max(0, progress + (direction == .increment ? 1 : -1)))

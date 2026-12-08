@@ -13,6 +13,7 @@ public struct MonitorSettingsPage<Rows: View>: View {
     private let tabSpacing: CGFloat
     private let isLive: Bool
     private let phaseLabel: String
+    private let localizesPhase: Bool
     private let sharingSubtitle: String?
     private let sharingRail: String?
     private let scrollOffsets: Binding<[MonitorSettingsTab: CGFloat]>?
@@ -25,7 +26,7 @@ public struct MonitorSettingsPage<Rows: View>: View {
     public init(
         safeArea: EdgeInsets, brand: String, selection: Binding<MonitorSettingsTab>,
         tabs: [MonitorSettingsTab] = MonitorSettingsTab.allCases, tabSpacing: CGFloat = 6,
-        isLive: Bool, phaseLabel: String, sharingSubtitle: String? = nil,
+        isLive: Bool, phaseLabel: String, localizesPhase: Bool = false, sharingSubtitle: String? = nil,
         sharingRail: String? = nil, scrollOffsets: Binding<[MonitorSettingsTab: CGFloat]>? = nil,
         feedback: @escaping () -> Void = {}, onClose: @escaping () -> Void,
         disconnect: @escaping () -> Void,
@@ -33,6 +34,7 @@ public struct MonitorSettingsPage<Rows: View>: View {
     ) {
         self.safeArea = safeArea; self.brand = brand; self._selection = selection
         self.tabs = tabs; self.tabSpacing = tabSpacing; self.isLive = isLive; self.phaseLabel = phaseLabel
+        self.localizesPhase = localizesPhase
         self.sharingSubtitle = sharingSubtitle; self.sharingRail = sharingRail
         self.scrollOffsets = scrollOffsets; self.feedback = feedback
         self.onClose = onClose; self.disconnect = disconnect; self.rows = rows
@@ -86,11 +88,13 @@ public struct MonitorSettingsPage<Rows: View>: View {
                 Circle().fill(isLive ? Color.green : MonitorTheme.faint)
                     .frame(width: 7, height: 7)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(isLive ? "Active link" : "No camera connected")
+                    Text(LocalizedStringKey(isLive ? "Active link" : "No camera connected"))
                         .font(MonitorTheme.font(11.5, weight: .semibold))
                         .foregroundStyle(MonitorTheme.text)
-                    Text(phaseLabel).font(MonitorTheme.font(9))
+                    (localizesPhase ? Text(LocalizedStringKey(phaseLabel)) : Text(verbatim: phaseLabel))
+                        .font(MonitorTheme.font(9))
                         .foregroundStyle(MonitorTheme.muted).lineLimit(1)
+                        .accessibilityIdentifier("monitor.settings.phase")
                 }
                 Spacer(minLength: 0)
             }
@@ -123,14 +127,14 @@ public struct MonitorSettingsPage<Rows: View>: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(selection.rawValue).font(MonitorTheme.font(17, weight: .semibold))
+                    Text(LocalizedStringKey(selection.rawValue)).font(MonitorTheme.font(17, weight: .semibold))
                         .foregroundStyle(MonitorTheme.text)
-                    Text(selection == .sharing ? (sharingSubtitle ?? selection.subtitle) : selection.subtitle)
+                    Text(LocalizedStringKey(selection == .sharing ? (sharingSubtitle ?? selection.subtitle) : selection.subtitle))
                         .font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
                         .lineLimit(2)
                 }
                 Spacer()
-                Text(selection.pill.uppercased())
+                Text(LocalizedStringKey(selection.pill)).textCase(.uppercase)
                     .font(MonitorTheme.font(10, weight: .bold)).monospacedDigit().kerning(0.6)
                     .foregroundStyle(MonitorTheme.accent)
                     .padding(.horizontal, 10).padding(.vertical, 6)

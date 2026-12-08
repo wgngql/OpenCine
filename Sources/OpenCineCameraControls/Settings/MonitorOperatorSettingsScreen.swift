@@ -149,6 +149,7 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
         let hasLibrary = library != nil
         return MonitorSettingsPage(safeArea: safeArea, brand: brand, selection: selectedTab,
             tabs: source.tabs(library: hasLibrary), isLive: source.isLive, phaseLabel: source.phase,
+            localizesPhase: source.localizesPhaseLabels,
             sharingSubtitle: source.sharingSubtitle, scrollOffsets: scrollOffsets, feedback: source.feedback,
             onClose: source.close, disconnect: source.disconnect) { tab in
             ForEach(source.rows(tab, library: hasLibrary), id: \.self) { row($0, source) }
@@ -167,7 +168,7 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
         .alert("Report unavailable", isPresented: $supportError) {
             Button("OK", role: .cancel) {}
         } message: {
-            if let support = source.support { Text(support.reportUnavailableMessage) }
+            if let support = source.support { Text(LocalizedStringKey(support.reportUnavailableMessage)) }
         }
     }
     private func retireSheets() {
@@ -186,7 +187,7 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
         case .assistTools, .assistPanels, .exposureMeter, .look: assistRow(row, source)
         case .cameraPresets, .gyro, .safety, .input, .gimbal, .joystick, .controller: controlsRow(row, source)
         case .hdrPanel, .displaySections, .gyroLogs, .account, .cache: displayStorageRow(row, source)
-        case .support, .diagnosticOptions, .projectLegal, .information: systemRow(row, source)
+        case .language, .support, .diagnosticOptions, .projectLegal, .information: systemRow(row, source)
         }
     }
 
@@ -199,7 +200,8 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
             } else { MonitorSettingsLinkHealthCard(isLive: source.isLive, signalBars: link.signalBars).monitorFullWidthCard() }
         case .connection:
             MonitorConnectionSettings(transport: link.transport, transportHelp: link.transportHelp,
-                phase: link.phase, phaseHelp: link.phaseHelp, network: link.network, networkHelp: link.networkHelp)
+                phase: link.phase, phaseHelp: link.phaseHelp, network: link.network, networkHelp: link.networkHelp,
+                localizesPhase: source.localizesPhaseLabels)
         case .processing:
             if let group = link.processing?.group { MonitorSettingsSourceGroups(groups: [group]) }
         case .savedCameras:
@@ -299,6 +301,18 @@ public struct MonitorOperatorSettingsScreen<Payload: Sendable, Looks: MonitorLoo
 
     @ViewBuilder private func systemRow(_ row: MonitorSettingsRow, _ source: MonitorOperatorSettingsConfiguration<Looks>) -> some View {
         switch row {
+        case .language:
+            if let language = source.languageSelection {
+                MonitorSettingsRowCard(title: "Language / \u{8bed}\u{8a00}") {
+                    Picker("Language / \u{8bed}\u{8a00}", selection: language.selection) {
+                        ForEach(language.options, id: \.self) { option in
+                            Text(verbatim: option).tag(option)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("monitor.settings.language")
+                }
+            }
         case .support:
             if let support = source.support {
                 MonitorSettingsSupportRows(source: support, consent: support.consent.map(observedBinding),
@@ -481,8 +495,8 @@ struct MonitorSettingsSupportPresentation: ViewModifier {
                 get: { model?.destination != nil }, set: { if !$0 { model?.cancelConfirmation() } })) {
                 Button("Cancel", role: .cancel) { model?.cancelConfirmation() }
                 Button("Continue") { model?.confirmBrowser() }
-            } message: { if let destination = model?.destination { Text(destination.confirmationMessage) } }
-            .alert(model?.reportFailed == true ? "Couldn’t Share Diagnostics" : "Couldn’t Reach the Internet",
+            } message: { if let destination = model?.destination { Text(LocalizedStringKey(destination.confirmationMessage)) } }
+            .alert(LocalizedStringKey(model?.reportFailed == true ? "Couldn’t Share Diagnostics" : "Couldn’t Reach the Internet"),
                 isPresented: Binding(get: { model?.reportFailed == true || model?.browserFailed == true },
                     set: { if !$0 { model?.dismissError() } })) {
                 Button("OK", role: .cancel) { model?.dismissError() }
@@ -506,12 +520,12 @@ private struct MonitorSettingsConfiguredAccount: View {
         .onAppear { bind() }
         .onChange(of: source.actions?.identity) { _, _ in bind() }
         .onChange(of: source.actions?.requiresInternetConsent) { _, _ in bind() }
-        .alert(source.consentTitle, isPresented: Binding(
+        .alert(LocalizedStringKey(source.consentTitle), isPresented: Binding(
             get: { source.model?.confirmationPresented == true },
             set: { if !$0 { source.model?.cancelConfirmation() } })) {
             Button("Cancel", role: .cancel) { source.model?.cancelConfirmation() }
-            Button(source.consentAction) { source.model?.confirmSignIn() }
-        } message: { Text(source.consentMessage) }
+            Button(LocalizedStringKey(source.consentAction)) { source.model?.confirmSignIn() }
+        } message: { Text(LocalizedStringKey(source.consentMessage)) }
     }
     private func bind() {
         if let actions = source.actions { source.model?.bind(actions) }
@@ -557,9 +571,9 @@ struct MonitorSettingsCapturedCache: View {
         .confirmationDialog("Clear cache?", isPresented: confirm, titleVisibility: .visible) {
             Button("Clear", role: .destructive, action: model.clear)
             Button("Cancel", role: .cancel, action: model.cancelConfirmation)
-        } message: { Text(confirmationMessage ?? Self.confirmationText) }
+        } message: { Text(LocalizedStringKey(confirmationMessage ?? Self.confirmationText)) }
         .disabled(model.clearing)
-        .alert(model.readFailed ? "Could not read the cache." : "Could not clear the cache. Try again.",
+        .alert(LocalizedStringKey(model.readFailed ? "Could not read the cache." : "Could not clear the cache. Try again."),
             isPresented: Binding(get: { model.clearFailed || model.readFailed }, set: { if !$0 { model.dismissError() } })) {
             Button("OK", role: .cancel, action: model.dismissError)
         } message: { if let reason = model.failure { Text(reason) } }

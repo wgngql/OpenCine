@@ -7,13 +7,15 @@ public struct MonitorConnectionSettings: View {
     private let transportHelp: String
     private let phase: String
     private let phaseHelp: String
+    private let localizesPhase: Bool
     private let network: String?
     private let networkHelp: String
 
     public init(transport: String, transportHelp: String, phase: String, phaseHelp: String,
-        network: String? = nil, networkHelp: String = "") {
+        network: String? = nil, networkHelp: String = "", localizesPhase: Bool = false) {
         self.transport = transport; self.transportHelp = transportHelp
         self.phase = phase; self.phaseHelp = phaseHelp
+        self.localizesPhase = localizesPhase
         self.network = network; self.networkHelp = networkHelp
     }
 
@@ -23,7 +25,11 @@ public struct MonitorConnectionSettings: View {
                 MonitorSettingsValueText(value: transport)
             }
             MonitorSettingsInlineRow(title: "Phase", help: phaseHelp) {
-                MonitorSettingsValueText(value: phase)
+                Group {
+                    if localizesPhase { MonitorSettingsValueText(localizedValue: phase) }
+                    else { MonitorSettingsValueText(value: phase) }
+                }
+                .accessibilityIdentifier("monitor.connection.phase")
             }
             if let network {
                 MonitorSettingsInlineRow(title: "Camera Wi-Fi", help: networkHelp) {
@@ -56,12 +62,13 @@ public struct MonitorSavedCameraSettings: View {
         MonitorSettingsRowCard(title: "Your cameras") {
             if cameras.isEmpty {
                 MonitorSettingsInlineRow(title: "Saved", help: emptyHelp, showTopDivider: false) {
-                    MonitorSettingsValueText(value: "None")
+                    MonitorSettingsValueText(localizedValue: "None")
                 }
             } else {
                 MonitorSnapshotRows(Array(cameras.enumerated()), id: \.element.id) { index, camera in
-                    MonitorSettingsInlineRow(title: camera.name, help: camera.detail, showTopDivider: index > 0) {
-                        MonitorSettingsValueText(value: camera.network ?? "Saved")
+                    MonitorSettingsInlineRow(verbatimTitle: camera.name, help: camera.detail, showTopDivider: index > 0) {
+                        if let network = camera.network { MonitorSettingsValueText(value: network) }
+                        else { MonitorSettingsValueText(localizedValue: "Saved") }
                     }
                 }
             }

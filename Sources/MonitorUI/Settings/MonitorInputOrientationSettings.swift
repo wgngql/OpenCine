@@ -40,7 +40,7 @@
                             remoteShutter.wrappedValue.toggle()
                         }
                         if let remoteCaption {
-                            Text(remoteCaption).font(MonitorTheme.font(10.5)).foregroundStyle(
+                            Text(LocalizedStringKey(remoteCaption)).font(MonitorTheme.font(10.5)).foregroundStyle(
                                 MonitorTheme.muted
                             )
                             .fixedSize(horizontal: false, vertical: true).padding(.bottom, 6)

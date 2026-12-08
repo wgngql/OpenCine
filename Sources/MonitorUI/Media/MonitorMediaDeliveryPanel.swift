@@ -67,7 +67,7 @@
                     .buttonStyle(MonitorSettingsButtonStyle()).accessibilityIdentifier(
                         "monitor.share.back")
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(value.title).font(MonitorTheme.font(9, weight: .bold)).tracking(1.8)
+                        Text(LocalizedStringKey(value.title)).font(MonitorTheme.font(9, weight: .bold)).tracking(1.8)
                             .textCase(.uppercase).foregroundStyle(MonitorTheme.text)
                         Text("Options").font(MonitorTheme.font(11, weight: .medium))
                             .foregroundStyle(MonitorTheme.muted)
@@ -93,7 +93,7 @@
                     Text(value.selectionLabel).font(MonitorTheme.font(15, weight: .semibold))
                         .foregroundStyle(MonitorTheme.text)
                     ForEach(Array(value.notices.enumerated()), id: \.offset) { _, notice in
-                        Text(notice.text).font(MonitorTheme.font(12))
+                        Text(LocalizedStringKey(notice.text)).font(MonitorTheme.font(12))
                             .foregroundStyle(
                                 notice.accented ? MonitorTheme.accent : MonitorTheme.muted)
                     }
@@ -127,13 +127,13 @@
                             HStack(spacing: 12) {
                                 destinationIcon(destination.id).frame(width: 24, height: 24)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(destination.title).font(
+                                    Text(LocalizedStringKey(destination.title)).font(
                                         MonitorTheme.font(14, weight: .semibold)
                                     )
                                     .foregroundStyle(
                                         destination.enabled ? MonitorTheme.text : MonitorTheme.faint
                                     )
-                                    Text(destination.subtitle).font(MonitorTheme.font(11))
+                                    Text(LocalizedStringKey(destination.subtitle)).font(MonitorTheme.font(11))
                                         .foregroundStyle(MonitorTheme.muted)
                                 }
                                 Spacer()
@@ -148,7 +148,7 @@
                     ForEach(value.upcoming, id: \.self) { title in
                         HStack(spacing: 12) {
                             MonitorIcon.folder.frame(width: 24, height: 24)
-                            Text(title).font(MonitorTheme.font(14, weight: .semibold))
+                            Text(LocalizedStringKey(title)).font(MonitorTheme.font(14, weight: .semibold))
                             Spacer(minLength: 8)
                             Text("Coming soon").font(MonitorTheme.font(11))
                         }
@@ -172,7 +172,7 @@
                 switch service {
                 case .internetGate(let heading, let message, let busy, let busyTitle):
                     sectionHeader(heading)
-                    Text(message).font(MonitorTheme.font(13)).foregroundStyle(MonitorTheme.muted)
+                    Text(LocalizedStringKey(message)).font(MonitorTheme.font(13)).foregroundStyle(MonitorTheme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     if busy {
                         busyLabel(busyTitle, size: 13)
@@ -295,9 +295,9 @@
         ) -> some View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(toggle.title).font(MonitorTheme.font(12.5, weight: .semibold))
+                    Text(LocalizedStringKey(toggle.title)).font(MonitorTheme.font(12.5, weight: .semibold))
                         .foregroundStyle(toggle.enabled ? MonitorTheme.text : MonitorTheme.faint)
-                    Text(toggle.help).font(MonitorTheme.font(10.5)).foregroundStyle(
+                    Text(LocalizedStringKey(toggle.help)).font(MonitorTheme.font(10.5)).foregroundStyle(
                         MonitorTheme.muted
                     )
                     .fixedSize(horizontal: false, vertical: true)
@@ -305,7 +305,7 @@
                 Toggle(
                     "", isOn: Binding(get: { toggle.isOn }, set: { action(.option(option, $0)) })
                 )
-                .labelsHidden().accessibilityLabel(toggle.title).tint(MonitorTheme.accent)
+                .labelsHidden().accessibilityLabel(Text(LocalizedStringKey(toggle.title))).tint(MonitorTheme.accent)
                 .scaleEffect(0.75).frame(width: 38, height: 44)
             }.padding(.leading, 12).padding(.trailing, 10).padding(.vertical, 10)
                 .deliveryOptionPlate()
@@ -317,13 +317,13 @@
         ) -> some View {
             VStack(alignment: .leading, spacing: 8) {
                 if !choices.title.isEmpty {
-                    Text(choices.title).font(
+                    Text(LocalizedStringKey(choices.title)).font(
                         MonitorTheme.font(selection == .outputCurve ? 14 : 12.5, weight: .semibold)
                     )
                     .foregroundStyle(MonitorTheme.text)
                 }
                 if let help = choices.help {
-                    Text(help).font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
+                    Text(LocalizedStringKey(help)).font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
                 }
                 MonitorSegmentedControl(
                     options: choices.options.map { Optional($0.id) },
@@ -350,20 +350,20 @@
                 Button {
                     action(.begin)
                 } label: {
-                    Text(footer.actionTitle).deliveryActionLabel(enabled: footer.enabled)
+                    Text(LocalizedStringKey(footer.actionTitle)).deliveryActionLabel(enabled: footer.enabled)
                 }
                 .buttonStyle(MonitorSettingsButtonStyle()).disabled(!footer.enabled)
                 .accessibilityIdentifier("monitor.share.begin")
             }
         }
         private func sectionHeader(_ title: String) -> some View {
-            Text(title).font(MonitorTheme.font(11, weight: .bold)).monospacedDigit().kerning(0.6)
+            Text(LocalizedStringKey(title)).font(MonitorTheme.font(11, weight: .bold)).monospacedDigit().kerning(0.6)
                 .foregroundStyle(MonitorTheme.faint)
         }
         private func busyLabel(_ title: String, size: CGFloat) -> some View {
             HStack(spacing: 8) {
                 ProgressView().tint(MonitorTheme.accent)
-                Text(title).font(MonitorTheme.font(size)).foregroundStyle(MonitorTheme.muted)
+                Text(LocalizedStringKey(title)).font(MonitorTheme.font(size)).foregroundStyle(MonitorTheme.muted)
             }
         }
     }

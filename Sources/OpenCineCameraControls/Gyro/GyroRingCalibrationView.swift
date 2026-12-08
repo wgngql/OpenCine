@@ -91,7 +91,7 @@
                 .toolbar {
                     if !isComplete {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(GyroCopy.cancel, action: actions.cancel)
+                            Button(LocalizedStringKey(GyroCopy.cancel), action: actions.cancel)
                                 .tint(MonitorTheme.accent)
                                 .accessibilityIdentifier("gyro.cancel")
                         }
@@ -117,10 +117,10 @@
         private var visual: some View {
             GyroRing(model: ringModel)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(ringLabel)
-                .accessibilityValue(
-                    holdFraction.map { GyroCopy.holdProgressA11y(Int(($0 * 100).rounded())) } ?? ""
-                )
+                .accessibilityLabel(Text(LocalizedStringKey(ringLabel)))
+                .accessibilityValue(Text(holdFraction.map {
+                    LocalizedStringKey("Holding, \(Int(($0 * 100).rounded())) percent")
+                } ?? LocalizedStringKey("")))
                 .accessibilityIdentifier("gyro.visual")
         }
 
@@ -132,7 +132,7 @@
             let textAlignment: TextAlignment = landscape ? .leading : .center
             VStack(alignment: landscape ? .leading : .center, spacing: 8) {
                 if let step = posingStep {
-                    GyroOverline(text: GyroCopy.stepCounter(step.rawValue + 1))
+                    GyroOverline(localizedText: "Step \(step.rawValue + 1) of 3")
                     title(GyroCopy.step(step), textAlignment)
                     dots
                 } else if case .invalidated(let reason) = phase {
@@ -152,7 +152,7 @@
         }
 
         private func title(_ text: String, _ textAlignment: TextAlignment) -> some View {
-            Text(text)
+            Text(LocalizedStringKey(text))
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(textAlignment)
@@ -161,7 +161,7 @@
         }
 
         private func bodyText(_ text: String, _ textAlignment: TextAlignment) -> some View {
-            Text(text)
+            Text(LocalizedStringKey(text))
                 .font(.system(size: 15))
                 .foregroundStyle(GyroPalette.body)
                 .multilineTextAlignment(textAlignment)
@@ -208,7 +208,7 @@
         }
 
         private func hint(_ text: String, _ landscape: Bool) -> some View {
-            Text(text)
+            Text(LocalizedStringKey(text))
                 .font(.system(size: 14))
                 .foregroundStyle(GyroPalette.hint)
                 .multilineTextAlignment(landscape ? .leading : .center)

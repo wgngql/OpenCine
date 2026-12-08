@@ -61,7 +61,7 @@
                     VStack(spacing: 6) {
                         VerdictGlyph(status: status, size: compact ? 46 : 70)
                             .padding(.bottom, compact ? 2 : 6)
-                        Text(GyroCopy.verdict(status))
+                        Text(LocalizedStringKey(GyroCopy.verdict(status)))
                             .font(.system(size: 22, weight: .semibold))
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.center)
@@ -80,7 +80,7 @@
                             .padding(.horizontal, 20).padding(.top, compact ? 10 : 24)
                     }
 
-                    Text(GyroCopy.details.uppercased())
+                    Text(LocalizedStringKey(GyroCopy.details)).textCase(.uppercase)
                         .font(.system(size: 12))
                         .tracking(0.8)
                         .foregroundStyle(GyroPalette.overline)
@@ -116,7 +116,7 @@
         private func row(_ key: String, _ value: String, compact: Bool) -> some View {
             VStack(spacing: 0) {
                 HStack {
-                    Text(key).foregroundStyle(GyroPalette.overline)
+                    Text(LocalizedStringKey(key)).foregroundStyle(GyroPalette.overline)
                     Spacer(minLength: 12)
                     Text(value).foregroundStyle(.white)
                 }

@@ -261,13 +261,13 @@
         var body: some View {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle").foregroundStyle(GyroPalette.orange)
-                Text(text).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+                Text(LocalizedStringKey(text)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
             }
             .font(.system(size: 13, weight: .semibold))
             .padding(.horizontal, 14).padding(.vertical, 9)
             .background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(text)
+            .accessibilityLabel(Text(LocalizedStringKey(text)))
             .accessibilityIdentifier("gyro.notice")
         }
     }

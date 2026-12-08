@@ -54,7 +54,7 @@ public struct MonitorScopeOverlay<Looks: MonitorLookProvider>: View {
                     revision: bundle.revision, intensity: WaveformAssist.intensity(options.brightness),
                     guides: options.guides, size: size, configureDisplay: configureDisplay)
             }
-        }.accessibilityLabel(options.mode == .rgb ? "RGB waveform" : "Luma waveform")
+        }.accessibilityLabel(Text(LocalizedStringKey(options.mode == .rgb ? "RGB waveform" : "Luma waveform")))
         if hasCanvas {
             WaveformAssist.overlay(stores: stores, haptics: haptics, canvas: canvas, feed: feed,
                 chromeClearance: clearance, onOpenOptions: { WaveformAssist.presentOptions(anchor: $0, assist: assist) }) { plot }
@@ -72,7 +72,7 @@ public struct MonitorScopeOverlay<Looks: MonitorLookProvider>: View {
                     revision: bundle.revision, intensity: ParadeAssist.intensity(options.brightness, scale: paradeIntensityScale),
                     guides: options.guides, size: size, configureDisplay: configureDisplay)
             }
-        }.accessibilityLabel(ParadeAssist.accessibilityLabel(options.mode))
+        }.accessibilityLabel(Text(LocalizedStringKey(ParadeAssist.accessibilityLabel(options.mode))))
         if hasCanvas { ParadeAssist.overlay(stores: stores, canvas: canvas, feed: feed, chromeClearance: clearance) { plot } }
         else { plot }
     }

@@ -245,8 +245,8 @@ public struct MonitorOperatorLookComparison<Looks: MonitorLookProvider>: View {
                                 set: { assist.nudgeLUTExposure($0 - assist.lutExposureStops) }),
                                 in: LUTExposureCompensation.minStops...LUTExposureCompensation.maxStops,
                                 step: LUTExposureCompensation.step)
-                                .tint(MonitorTheme.accent).accessibilityLabel(exposureTitle)
-                                .accessibilityHint(exposureHelp)
+                                .tint(MonitorTheme.accent).accessibilityLabel(Text(LocalizedStringKey(exposureTitle)))
+                                .accessibilityHint(Text(LocalizedStringKey(exposureHelp)))
                             Text(LUTExposureCompensation.label(assist.lutExposureStops) + " ST")
                                 .font(MonitorTheme.font(11, weight: .semibold)).monospacedDigit()
                                 .foregroundStyle(assist.lutExposureStops == 0 ? MonitorTheme.text : MonitorTheme.accent)

@@ -44,7 +44,7 @@
                         weight: status.isPhoto ? .semibold : .medium,
                         caption: status.isPhoto ? nil : recSetupColor
                     )
-                    .accessibilityLabel(status.isPhoto ? "Shooting mode" : "Recording options")
+                    .accessibilityLabel(Text(LocalizedStringKey(status.isPhoto ? "Shooting mode" : "Recording options")))
                 } else if host.chromeSectionMounts(.format) {
                     if status.isPhoto {
                         topReadout(
@@ -134,7 +134,7 @@
                 item == .color ? .color : .resolution, value: value,
                 fontSize: layout.presentation?.tablet == true ? 18 : 16
             )
-            .accessibilityLabel(item == .color ? "Color mode" : "Recording format")
+            .accessibilityLabel(Text(LocalizedStringKey(item == .color ? "Color mode" : "Recording format")))
         }
 
         /// Current format ("4K25p"), not a generic label.

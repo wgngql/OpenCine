@@ -293,7 +293,7 @@
             }
             .onChange(of: preparation) { _, _ in prepare() }
             .confirmationDialog(
-                pendingDeletion.map { "Clear \($0.entry.title)?" } ?? "Clear LUT?",
+                pendingDeletion.map { LocalizedStringKey("Clear \($0.entry.title)?") } ?? LocalizedStringKey("Clear LUT?"),
                 isPresented: Binding(
                     get: { pendingDeletion != nil },
                     set: { if !$0 { pendingDeletion = nil } }),
@@ -316,7 +316,7 @@
             ) {
                 Button("OK") { deletionErrorMessage = nil }
             } message: {
-                Text(deletionErrorMessage ?? "The LUT could not be deleted.")
+                Text(LocalizedStringKey(deletionErrorMessage ?? "The LUT could not be deleted."))
             }
             .fileImporter(
                 isPresented: $importing,
@@ -341,7 +341,7 @@
                         filterRow(filter)
                             .frame(height: captionHeight)
                     } else {
-                        Text(library.caption)
+                        Text(LocalizedStringKey(library.caption))
                             .font(MonitorTheme.font(11, weight: .medium))
                             .foregroundStyle(Palette.muted)
                             .multilineTextAlignment(.center)
@@ -390,7 +390,7 @@
                     .buttonStyle(.monitorTapTarget)
                 }
                 if library.entries.isEmpty {
-                    Text(library.empty?.hint ?? "")
+                    Text(LocalizedStringKey(library.empty?.hint ?? ""))
                         .font(MonitorTheme.font(11, weight: .medium))
                         .foregroundStyle(Palette.muted)
                         .multilineTextAlignment(.center)
@@ -474,11 +474,11 @@
         private func placeholder(_ empty: LUTPickerLibrary.Empty) -> some View {
             VStack(spacing: 6) {
                 if let title = empty.title {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .font(MonitorTheme.font(14, weight: .semibold))
                         .foregroundStyle(Palette.text)
                 }
-                Text(empty.hint)
+                Text(LocalizedStringKey(empty.hint))
                     .font(MonitorTheme.font(12, weight: .regular))
                     .foregroundStyle(Palette.muted)
                     .multilineTextAlignment(.center)
@@ -488,7 +488,7 @@
 
         private func actionButton(_ action: LUTPickerLibrary.Action) -> some View {
             Button(action: action.perform) {
-                Label(action.title, systemImage: action.systemImage)
+                Label(LocalizedStringKey(action.title), systemImage: action.systemImage)
                     .font(MonitorTheme.font(13, weight: .semibold))
                     .foregroundStyle(Palette.text)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)

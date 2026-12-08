@@ -72,12 +72,12 @@
         /// A control-led section as the reference monitor drew it.
         private func controlsCard(_ section: MonitorDisplaySection) -> some View {
             MonitorSettingsRowCard(title: section.title, onReset: section.reset) {
-                Text(section.caption).font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
+                Text(LocalizedStringKey(section.caption)).font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
                     .padding(.vertical, 5)
                 if let edit = section.edit {
                     MonitorSettingsActionPill(title: section.editTitle, action: edit)
                         .padding(.vertical, 8)
-                        .accessibilityHint(section.editHint ?? "")
+                        .accessibilityHint(Text(LocalizedStringKey(section.editHint ?? "")))
                         .accessibilityIdentifier("monitor.settings.display.edit.\(section.id)")
                 } else if let help = section.unavailableEditHelp {
                     caption(help).padding(.vertical, 6)
@@ -93,8 +93,8 @@
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 116), spacing: 7)], spacing: 7) {
                         MonitorSnapshotRows(section.pins, id: \.id) { item in
                             MonitorSettingsDisplayToggle(title: item.title, isOn: item.isOn, action: item.action)
-                                .accessibilityLabel(item.accessibilityLabel)
-                                .accessibilityValue(item.isOn ? "On" : "Off")
+                                .accessibilityLabel(Text(LocalizedStringKey(item.accessibilityLabel)))
+                                .accessibilityValue(Text(LocalizedStringKey(item.isOn ? "On" : "Off")))
                                 .accessibilityIdentifier("monitor.settings.display.toggle.\(item.id)")
                         }.rows
                     }
@@ -102,7 +102,7 @@
             }
         }
         private func caption(_ text: String) -> some View {
-            Text(text).font(MonitorTheme.font(11, weight: .semibold)).foregroundStyle(MonitorTheme.muted)
+            Text(LocalizedStringKey(text)).font(MonitorTheme.font(11, weight: .semibold)).foregroundStyle(MonitorTheme.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

@@ -160,8 +160,8 @@
             .opacity(interfaceLocked ? 0.4 : 1)
             .allowsHitTesting(!interfaceLocked)
             .disabled(interfaceLocked)
-            .accessibilityLabel(LiveGimbalCopy.accessibilityButton)
-            .accessibilityHint(LiveGimbalCopy.accessibilityHint)
+            .accessibilityLabel(Text(LocalizedStringKey(LiveGimbalCopy.accessibilityButton)))
+            .accessibilityHint(Text(LocalizedStringKey(LiveGimbalCopy.accessibilityHint)))
             .accessibilityIdentifier("monitor.system.gimbalControls")
         }
     }
@@ -519,10 +519,10 @@
                     }
                 }
                 .accessibilityIdentifier("motion.editor.scroll")
-                .accessibilityValue(canScrollFurther ? "More settings below" : "End of settings")
+                .accessibilityValue(Text(LocalizedStringKey(canScrollFurther ? "More settings below" : "End of settings")))
 
                 if let reason = model.programmedZoomUnavailableReason {
-                    Text(reason)
+                    Text(LocalizedStringKey(reason))
                         .font(MonitorTheme.font(11, weight: .regular))
                         .foregroundStyle(Palette.muted)
                         .padding(.horizontal, 14)
@@ -547,7 +547,7 @@
 
         private var header: some View {
             HStack {
-                Text(LiveGimbalCopy.programmedMove)
+                Text(LocalizedStringKey(LiveGimbalCopy.programmedMove))
                     .font(MonitorTheme.font(9, weight: .semibold))
                     .textCase(.uppercase).tracking(1.8)
                     .foregroundStyle(Palette.text)
@@ -631,7 +631,7 @@
                         model.clearGimbalProgram()
                     }
                 } label: {
-                    Text(model.gimbalMovePaused ? "Restart" : LiveGimbalCopy.clear)
+                    Text(LocalizedStringKey(model.gimbalMovePaused ? "Restart" : LiveGimbalCopy.clear))
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.monitorTapTarget)
@@ -640,7 +640,7 @@
                 .background(Palette.glassBright, in: Capsule())
 
                 if model.gimbalMoveCanPause {
-                    Button(model.gimbalMovePaused ? "Resume" : "Pause") {
+                    Button(LocalizedStringKey(model.gimbalMovePaused ? "Resume" : "Pause")) {
                         guard canInteract() else { return }
                         model.pauseOrResumeProgrammedMove()
                     }
@@ -657,8 +657,8 @@
                 } label: {
                     Text(
                         model.gimbalMoveRunning
-                            ? (model.gimbalStartCountdown.map { "Stop · \($0)" }
-                                ?? LiveGimbalCopy.stopMove) : LiveGimbalCopy.runMove
+                            ? (model.gimbalStartCountdown.map { LocalizedStringKey("Stop · \($0)") }
+                                ?? LocalizedStringKey(LiveGimbalCopy.stopMove)) : LocalizedStringKey(LiveGimbalCopy.runMove)
                     )
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -706,7 +706,7 @@
                         guard canInteract() else { return }
                         model.setGimbalWaypoint(slot)
                     } label: {
-                        Text(set ? "RESET" : "SET")
+                        Text(LocalizedStringKey(set ? "RESET" : "SET"))
                             .font(MonitorTheme.font(10, weight: .bold)).tracking(0.6)
                             .foregroundStyle(set ? Palette.text : Palette.background)
                             .padding(.horizontal, 11).padding(.vertical, 7)
@@ -719,8 +719,8 @@
                     }
                     .buttonStyle(.monitorTapTarget)
                     .accessibilityIdentifier("motion.waypoint.\(slot.letter)")
-                    .accessibilityLabel(
-                        "\(set ? LiveGimbalCopy.update : LiveGimbalCopy.set) \(slot.letter)")
+                    .accessibilityLabel(Text(set
+                        ? LocalizedStringKey("Update \(slot.letter)") : LocalizedStringKey("Set \(slot.letter)")))
                     if set {
                         Button {
                             guard canInteract() else { return }
@@ -737,7 +737,7 @@
                 }
                 if set, let duration, let onDuration, let floor {
                     HStack(spacing: 6) {
-                        Text(slot == .b ? "A → B duration" : "B → C duration")
+                        Text(LocalizedStringKey(slot == .b ? "A → B duration" : "B → C duration"))
                             .font(MonitorTheme.font(8.5)).tracking(0.7)
                             .foregroundStyle(Palette.muted)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -790,7 +790,7 @@
                     onChange(next)
                 }
             )
-            .accessibilityLabel(slot == .b ? "A to B duration" : "B to C duration")
+            .accessibilityLabel(Text(LocalizedStringKey(slot == .b ? "A to B duration" : "B to C duration")))
             .accessibilityIdentifier("motion.duration.\(slot.letter)")
         }
 
@@ -810,7 +810,7 @@
         var body: some View {
             HStack(spacing: 0) {
                 if model.gimbalMoveCanPause {
-                    Button(model.gimbalMovePaused ? "Resume" : "Pause") {
+                    Button(LocalizedStringKey(model.gimbalMovePaused ? "Resume" : "Pause")) {
                         guard canInteract() else { return }
                         model.pauseOrResumeProgrammedMove()
                     }
@@ -827,8 +827,8 @@
                 } label: {
                     Text(
                         model.gimbalMoveRunning
-                            ? (model.gimbalStartCountdown.map { "Stop · \($0)" }
-                                ?? LiveGimbalCopy.stopMove) : LiveGimbalCopy.runMove
+                            ? (model.gimbalStartCountdown.map { LocalizedStringKey("Stop · \($0)") }
+                                ?? LocalizedStringKey(LiveGimbalCopy.stopMove)) : LocalizedStringKey(LiveGimbalCopy.runMove)
                     )
                     .font(MonitorTheme.font(13, weight: .bold))
                     .textCase(.uppercase)

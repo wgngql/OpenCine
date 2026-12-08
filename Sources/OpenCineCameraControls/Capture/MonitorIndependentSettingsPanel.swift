@@ -78,7 +78,7 @@ extension IndependentSettingRow: Sendable where RowID: Sendable, Request: Sendab
             let identifier = "monitor.independentSettings.\(row.id)"
             return VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 10) {
-                    Text(row.title)
+                    Text(LocalizedStringKey(row.title))
                         .font(MonitorTheme.font(12, weight: .semibold))
                         .foregroundStyle(MonitorTheme.muted)
                         .frame(width: 44, alignment: .leading)
@@ -127,7 +127,7 @@ extension IndependentSettingRow: Sendable where RowID: Sendable, Request: Sendab
                 // A row without a request stays tappable so its host can explain the refusal.
                 .opacity(row.request == nil ? 0.35 : 1)
                 if let reason = row.unavailableReason {
-                    Text(reason)
+                    Text(LocalizedStringKey(reason))
                         .font(MonitorTheme.font(11))
                         .foregroundStyle(MonitorTheme.muted)
                         .accessibilityIdentifier(identifier + ".reason")

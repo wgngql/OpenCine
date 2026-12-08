@@ -17,6 +17,7 @@
         @Environment(Host.self) private var model
         @Environment(\.interfaceLocked) private var interfaceLocked
         @Environment(\.scenePhase) private var scenePhase
+        @Environment(\.locale) private var locale
         var layout: LiveMonitorLayout
         var cluster: GimbalCluster
         @State private var tab = GimbalSettingsTab.mode
@@ -92,7 +93,8 @@
                         case .doubleTap:
                             drum(
                                 GimbalDoubleTap.pickerOrder, selected: model.gimbalDoubleTap,
-                                title: { $0.label }, select: { model.gimbalDoubleTap = $0 })
+                                title: { $0 == .level ? "Level gimbal" : $0.label },
+                                select: { model.gimbalDoubleTap = $0 })
                         }
                     }
                 }
@@ -103,7 +105,7 @@
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(LiveGimbalCopy.programmedMove).font(
+                            Text(LocalizedStringKey(LiveGimbalCopy.programmedMove)).font(
                                 MonitorTheme.font(11, weight: .semibold))
                             Text("Experimental").font(MonitorTheme.font(9)).foregroundStyle(
                                 MonitorTheme.muted)
@@ -132,13 +134,23 @@
             title: @escaping (T) -> String, select: @escaping (T) -> Void
         ) -> some View {
             let context = interactionContext
+            // Only this enum-backed gimbal vocabulary is translated. The drum's generic
+            // options and the values sent to the camera remain unchanged.
+            let language = Bundle.preferredLocalizations(
+                from: Bundle.main.localizations, forPreferences: [locale.identifier]).first
+            let translations = language.flatMap { Bundle.main.path(forResource: $0, ofType: "lproj") }
+                .flatMap(Bundle.init(path:)) ?? Bundle.main
+            let displayTitle: (T) -> String = {
+                let key = title($0)
+                return translations.localizedString(forKey: key, value: key, table: nil)
+            }
             return MonitorValueDrum(
-                options: options.map(title),
+                options: options.map(displayTitle),
                 selection: Binding(
-                    get: { title(selected) },
+                    get: { displayTitle(selected) },
                     set: { value in
                         guard canApply, context == interactionContext else { return }
-                        if let item = options.first(where: { title($0) == value }) { select(item) }
+                        if let item = options.first(where: { displayTitle($0) == value }) { select(item) }
                     }),
                 isInteractive: canApply, haptics: model.hapticsEnabled,
                 interactionIdentity: { AnyHashable(interactionContext) })

@@ -124,8 +124,8 @@
             }
             .buttonStyle(.monitorTapTarget)
             .minTapTarget(MonitorChromeEditBadgeLayout.touchTarget)
-            .accessibilityLabel(host.chromeSectionTitle(section))
-            .accessibilityValue(on ? "Shown" : "Hidden")
+            .accessibilityLabel(Text(LocalizedStringKey(host.chromeSectionTitle(section))))
+            .accessibilityValue(Text(LocalizedStringKey(on ? "Shown" : "Hidden")))
             .accessibilityHint("Shows or hides this on \(host.chromeModeTitle(mode))")
             .accessibilityIdentifier("monitor.chromeEdit.\(host.chromeSectionID(section))")
         }
