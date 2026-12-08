@@ -4,6 +4,7 @@ import MonitorPresentation
 import MonitorUI
 import Observation
 import OpenCineHostedAccessibility
+import OpenCineHostedTestSupport
 import SwiftUI
 import UIKit
 import XCTest
@@ -42,20 +43,17 @@ final class MonitorLocalizationDataBoundaryTests: XCTestCase {
             host.view.frame = window.bounds
             defer { window.isHidden = true; window.rootViewController = nil }
             let expected = localizes ? "\u{7ee7}\u{7eed}" : "Continue"
-            let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                MainActor.assumeIsolated {
-                    host.view.layoutIfNeeded()
-                    let leaves = HostedAccessibility.leaves(in: host.view)
-                    return ["monitor.settings.phase", "monitor.connection.phase"].allSatisfy { identifier in
-                        leaves.contains { HostedAccessibility.identifier($0) == identifier && $0.accessibilityLabel == expected }
-                    }
+            let visible = await HostedCondition.wait {
+                host.view.layoutIfNeeded()
+                let leaves = HostedAccessibility.leaves(in: host.view)
+                return ["monitor.settings.phase", "monitor.connection.phase"].allSatisfy { identifier in
+                    leaves.contains { HostedAccessibility.identifier($0) == identifier && $0.accessibilityLabel == expected }
                 }
-            }, object: nil)
-            let result = await XCTWaiter.fulfillment(of: [visible], timeout: 20)
+            }
             let labels = HostedAccessibility.leaves(in: host.view).map {
                 "\(HostedAccessibility.identifier($0) ?? "unidentified"): \($0.accessibilityLabel ?? "")"
             }
-            XCTAssertEqual(result, .completed, "Both phase fields must preserve their declared data boundary: \(labels)")
+            XCTAssertTrue(visible, "Both phase fields must preserve their declared data boundary: \(labels)")
         }
     }
 
@@ -89,17 +87,14 @@ final class MonitorLocalizationDataBoundaryTests: XCTestCase {
             host.view.layoutIfNeeded()
             return HostedAccessibility.leaves(in: host.view)
         }
-        let rendered = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            MainActor.assumeIsolated {
-                let values = leaves()
-                return values.contains { $0.accessibilityLabel == "\u{7ee7}\u{7eed}" }
-                    && values.contains { HostedAccessibility.identifier($0) == "localization.raw.value" }
-                    && values.contains { HostedAccessibility.identifier($0) == "localization.pairing.identity" }
-            }
-        }, object: nil)
-        let result = await XCTWaiter.fulfillment(of: [rendered], timeout: 20)
+        let rendered = await HostedCondition.wait {
+            let values = leaves()
+            return values.contains { $0.accessibilityLabel == "\u{7ee7}\u{7eed}" }
+                && values.contains { HostedAccessibility.identifier($0) == "localization.raw.value" }
+                && values.contains { HostedAccessibility.identifier($0) == "localization.pairing.identity" }
+        }
         let elements = leaves()
-        XCTAssertEqual(result, .completed, "Visible labels: \(elements.compactMap(\.accessibilityLabel))")
+        XCTAssertTrue(rendered, "Visible labels: \(elements.compactMap(\.accessibilityLabel))")
 
         let cameraName = try XCTUnwrap(elements.first {
             HostedAccessibility.identifier($0) == "monitor.settings.row.title"
@@ -118,12 +113,9 @@ final class MonitorLocalizationDataBoundaryTests: XCTestCase {
         let option = try XCTUnwrap(elements.first {
             $0.accessibilityLabel == "Continue" && $0.accessibilityTraits.contains(.button)
         })
-        let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            MainActor.assumeIsolated { probe.selection == "Continue" && probe.feedback == 1 }
-        }, object: nil)
         XCTAssertTrue(option.accessibilityActivate())
-        let selectionResult = await XCTWaiter.fulfillment(of: [selected], timeout: 5)
-        XCTAssertEqual(selectionResult, .completed)
+        let selected = await HostedCondition.wait { probe.selection == "Continue" && probe.feedback == 1 }
+        XCTAssertTrue(selected)
         XCTAssertEqual(probe.selection, "Continue")
         XCTAssertEqual(probe.feedback, 1)
 
@@ -131,12 +123,9 @@ final class MonitorLocalizationDataBoundaryTests: XCTestCase {
             HostedAccessibility.identifier($0) == "localization.semantic.continue"
         })
         XCTAssertEqual(action.accessibilityLabel, "\u{7ee7}\u{7eed}")
-        let activated = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            MainActor.assumeIsolated { probe.actions == 1 }
-        }, object: nil)
         XCTAssertTrue(action.accessibilityActivate())
-        let actionResult = await XCTWaiter.fulfillment(of: [activated], timeout: 5)
-        XCTAssertEqual(actionResult, .completed)
+        let activated = await HostedCondition.wait { probe.actions == 1 }
+        XCTAssertTrue(activated)
         XCTAssertEqual(probe.actions, 1)
     }
 }
