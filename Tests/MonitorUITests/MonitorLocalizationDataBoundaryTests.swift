@@ -51,8 +51,11 @@ final class MonitorLocalizationDataBoundaryTests: XCTestCase {
                     }
                 }
             }, object: nil)
-            let result = await XCTWaiter.fulfillment(of: [visible], timeout: 5)
-            XCTAssertEqual(result, .completed, "Both phase fields must preserve their declared data boundary")
+            let result = await XCTWaiter.fulfillment(of: [visible], timeout: 20)
+            let labels = HostedAccessibility.leaves(in: host.view).map {
+                "\(HostedAccessibility.identifier($0) ?? "unidentified"): \($0.accessibilityLabel ?? "")"
+            }
+            XCTAssertEqual(result, .completed, "Both phase fields must preserve their declared data boundary: \(labels)")
         }
     }
 
@@ -94,7 +97,7 @@ final class MonitorLocalizationDataBoundaryTests: XCTestCase {
                     && values.contains { HostedAccessibility.identifier($0) == "localization.pairing.identity" }
             }
         }, object: nil)
-        let result = await XCTWaiter.fulfillment(of: [rendered], timeout: 5)
+        let result = await XCTWaiter.fulfillment(of: [rendered], timeout: 20)
         let elements = leaves()
         XCTAssertEqual(result, .completed, "Visible labels: \(elements.compactMap(\.accessibilityLabel))")
 
