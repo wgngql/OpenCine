@@ -488,6 +488,13 @@ continues to use the separately reviewed lifecycle runner and retained evidence 
 
 ## License
 
+App-owned localization can translate the gimbal sheet's closed enum vocabulary
+without translating a generic value drum. The host maps the displayed choice
+back to the original enum before dispatch. Capture readouts translate known
+categorical words only; unknown values and numeric readouts remain verbatim.
+The generated MonitorUI and OpenCineCameraControls API snapshots were exported
+from the compiled modules in OpenPocketCine self-use run 48074837779.
+
 Apache 2.0 ([LICENSE](../../LICENSE), [NOTICE](../../NOTICE)). Bundled fonts and icons:
 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 

@@ -301,7 +301,12 @@
             MonitorReadout(label, active: isActive) {
                 HStack(spacing: 3) {
                     if let valueIcon { valueIcon.frame(width: 17, height: 17) }
-                    Text(value)
+                    switch value {
+                    case "Auto", "Manual", "Normal", "Showcase", "Stereo", "Mono":
+                        Text(LocalizedStringKey(value))
+                    default:
+                        Text(verbatim: value)
+                    }
                     if let badgeIcon { badgeIcon.frame(width: 11, height: 11) }
                 }
             }
