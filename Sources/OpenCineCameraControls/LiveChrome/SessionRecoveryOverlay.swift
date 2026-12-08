@@ -67,19 +67,15 @@
                     statusIcon(state: state)
                         .frame(width: 26)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(SessionRecoveryCopy.title(state))
+                        Text(LocalizedStringKey(SessionRecoveryCopy.title(state)))
                             .font(MonitorTheme.font(16, weight: .semibold))
                             .foregroundStyle(Host.Palette.text)
-                        Text(
-                            SessionRecoveryCopy.detail(
-                                state, deviceName: host.recoveryDeviceName,
-                                dropSuspect: host.recoveryDropSuspect)
-                        )
+                        recoveryDetail(state)
                         .font(MonitorTheme.font(12, weight: .medium))
                         .foregroundStyle(Host.Palette.muted)
                         .fixedSize(horizontal: false, vertical: true)
                         if case .retrying = state {
-                            Text(host.recoveryProgressDetail)
+                            Text(LocalizedStringKey(host.recoveryProgressDetail))
                                 .font(MonitorTheme.font(12, weight: .medium))
                                 .foregroundStyle(Host.Palette.text)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -113,6 +109,39 @@
             .shadow(color: .black.opacity(0.35), radius: 22, y: 10)
         }
 
+        // Interpolate names as verbatim text so a camera named like a UI key stays unchanged.
+        private func recoveryDetail(_ state: SessionRecoveryState) -> Text {
+            let name = host.recoveryDeviceName.trimmingCharacters(in: .whitespacesAndNewlines)
+            let camera = name.isEmpty ? Text("The camera") : Text(verbatim: name)
+            switch state {
+            case .idle:
+                return Text("")
+            case .retrying(let attempt, _):
+                let minutes = Int(SessionRecoveryPolicy.automaticRecoveryBudgetSeconds / 60)
+                return Text("\(camera) dropped off. Holding the last frame, attempt \(attempt). Reconnecting for up to \(minutes) minutes.")
+            case .waitingForOperator(let attemptsMade):
+                if attemptsMade == 1 {
+                    return Text("\(camera) didn't come back after 1 try. Turn the camera off and on, then tap Retry. The frame below is held, not live.")
+                }
+                return Text("\(camera) didn't come back after \(attemptsMade) tries. Turn the camera off and on, then tap Retry. The frame below is held, not live.")
+            case .pausedAfterRepeatedDrops(let drops):
+                let paused: Text
+                switch host.recoveryDropSuspect {
+                case nil:
+                    paused = Text("paused to protect the camera.")
+                case .otherDeviceScanning:
+                    paused = Text("paused to protect the camera, since another device may be scanning for cameras.")
+                }
+                return Text("\(camera) reconnected but dropped \(drops) times in quick succession. Automatic retries are \(paused) The frame below is held, not live.")
+            case .takenOver(let holder):
+                let otherName = holder.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                    .flatMap { $0.isEmpty ? nil : $0 }
+                let other = otherName.map { Text(verbatim: $0) } ?? Text("Another device")
+                let target = name.isEmpty ? Text("the camera") : Text(verbatim: name)
+                return Text("\(other) connected to \(target), so this device stopped reconnecting. Retry takes the camera back. The frame below is held, not live.")
+            }
+        }
+
         @ViewBuilder private func statusIcon(state: SessionRecoveryState) -> some View {
             switch state {
             case .retrying:
@@ -134,7 +163,7 @@
         ) -> some View {
             Button(action: action) {
                 Label {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                 } icon: {
                     icon.frame(width: 13, height: 13)
                 }
@@ -149,7 +178,7 @@
                 .minTapTarget()
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(title)
+            .accessibilityLabel(Text(LocalizedStringKey(title)))
         }
     }
 #endif

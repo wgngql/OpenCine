@@ -73,7 +73,7 @@
                                 .background(MonitorTheme.secondary.opacity(0.12), in: Circle())
                                 .frame(width: 44, height: 44)
                         }.buttonStyle(.plain).accessibilityLabel(
-                            presentation.backAction ?? "Your cameras")
+                            Text(LocalizedStringKey(presentation.backAction ?? "Your cameras")))
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         Text("STEP \(presentation.currentStep + 1) OF \(presentation.steps.count)")
@@ -119,7 +119,7 @@
                 VStack(alignment: .leading, spacing: 5) {
                     Text("TARGET").font(MonitorTheme.font(8, weight: .bold)).tracking(1.3)
                         .foregroundStyle(MonitorTheme.faint)
-                    Text(presentation.target).font(MonitorTheme.font(10, weight: .semibold))
+                    Text(verbatim: presentation.target).font(MonitorTheme.font(10, weight: .semibold))
                         .foregroundStyle(MonitorTheme.secondary).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 10).padding(
@@ -167,12 +167,12 @@
                         in: Circle())
                 if !portrait {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(step.title).font(MonitorTheme.font(12, weight: .semibold))
+                        Text(LocalizedStringKey(step.title)).font(MonitorTheme.font(12, weight: .semibold))
                             .foregroundStyle(
                                 active
                                     ? .white
                                     : complete ? MonitorTheme.secondary : MonitorTheme.faint)
-                        Text(step.subtitle).font(MonitorTheme.font(8.5)).tracking(0.6)
+                        Text(LocalizedStringKey(step.subtitle)).font(MonitorTheme.font(8.5)).tracking(0.6)
                             .foregroundStyle(MonitorTheme.faint)
                     }.frame(maxWidth: .infinity, alignment: .leading).lineLimit(1)
                 }
@@ -187,18 +187,18 @@
             )
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(
-                "Step \(index + 1): \(step.title), \(complete ? "complete" : active ? "current" : "waiting")"
+                Text("Step \(index + 1): \(Text(LocalizedStringKey(step.title))), \(Text(LocalizedStringKey(complete ? "complete" : active ? "current" : "waiting")))")
             )
         }
 
         private func pane(portrait: Bool, tablet: Bool) -> some View {
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 7) {
-                    Text(presentation.title).font(
+                    Text(LocalizedStringKey(presentation.title)).font(
                         MonitorTheme.font(tablet ? 25 : 19, weight: .semibold)
                     )
                     .tracking(-0.2).fixedSize(horizontal: false, vertical: true)
-                    Text(presentation.body).font(MonitorTheme.font(12.5)).foregroundStyle(
+                    Text(LocalizedStringKey(presentation.body)).font(MonitorTheme.font(12.5)).foregroundStyle(
                         MonitorTheme.muted
                     )
                     .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
@@ -206,7 +206,7 @@
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 8) {
                         if let error = presentation.error {
-                            Text(error).font(MonitorTheme.font(12)).foregroundStyle(
+                            Text(LocalizedStringKey(error)).font(MonitorTheme.font(12)).foregroundStyle(
                                 MonitorTheme.secondary
                             )
                             .frame(maxWidth: .infinity, alignment: .leading).padding(12)
@@ -217,7 +217,7 @@
                         extra
                         CameraPairingDeviceRows.make(presentation.devices, select: { onSelect($0) })
                         if let emptyTitle = presentation.emptyTitle {
-                            Text(emptyTitle).font(MonitorTheme.font(13, weight: .semibold))
+                            Text(LocalizedStringKey(emptyTitle)).font(MonitorTheme.font(13, weight: .semibold))
                                 .frame(maxWidth: .infinity, alignment: .leading).padding(13)
                                 .background(
                                     Color.white.opacity(0.03),
@@ -237,7 +237,7 @@
                             ) {
                                 MonitorSnapshotRows(presentation.summary) { detail in
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text(detail.title.uppercased()).font(
+                                        Text(LocalizedStringKey(detail.title)).textCase(.uppercase).font(
                                             MonitorTheme.font(8, weight: .bold)
                                         ).tracking(1.3).foregroundStyle(MonitorTheme.faint)
                                         Text(detail.value).font(
@@ -281,13 +281,13 @@
                         .background(
                             MonitorTheme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 8)
                         )
-                    Text(instruction.title.uppercased()).font(MonitorTheme.font(9, weight: .bold))
+                    Text(LocalizedStringKey(instruction.title)).textCase(.uppercase).font(MonitorTheme.font(9, weight: .bold))
                         .tracking(1.4)
                 }
                 MonitorSnapshotRows(instruction.lines, id: \.self) { line in
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text("•").foregroundStyle(MonitorTheme.faint)
-                        Text(line).font(MonitorTheme.font(12.5)).lineSpacing(3)
+                        Text(LocalizedStringKey(line)).font(MonitorTheme.font(12.5)).lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -302,23 +302,23 @@
         private func footer(portrait: Bool) -> some View {
             VStack(spacing: 9) {
                 if portrait {
-                    Text(presentation.hint).font(MonitorTheme.font(9.5)).foregroundStyle(
+                    Text(LocalizedStringKey(presentation.hint)).font(MonitorTheme.font(9.5)).foregroundStyle(
                         MonitorTheme.faint
                     )
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 9) {
                     if !portrait {
-                        Text(presentation.hint).font(MonitorTheme.font(9.5)).foregroundStyle(
+                        Text(LocalizedStringKey(presentation.hint)).font(MonitorTheme.font(9.5)).foregroundStyle(
                             MonitorTheme.faint
                         ).lineLimit(2)
                         Spacer(minLength: 0)
                     }
                     if let back = presentation.backAction {
-                        Button(back, action: onBack).buttonStyle(CameraPageButtonStyle())
+                        Button(LocalizedStringKey(back), action: onBack).buttonStyle(CameraPageButtonStyle())
                     }
                     if let primary = presentation.primaryAction {
-                        Button(primary, action: onPrimary).buttonStyle(
+                        Button(LocalizedStringKey(primary), action: onPrimary).buttonStyle(
                             CameraPageButtonStyle(primary: true)
                         )
                         .disabled(!presentation.primaryActionEnabled)
@@ -373,7 +373,7 @@
                                 ? MonitorTheme.accent.opacity(0.16) : Color.white.opacity(0.05),
                             in: Circle())
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(device.name).font(MonitorTheme.font(13.5, weight: .semibold))
+                        Text(verbatim: device.name).font(MonitorTheme.font(13.5, weight: .semibold))
                             .foregroundStyle(.white)
                         Text(device.subtitle).font(MonitorTheme.font(9.5)).foregroundStyle(
                             MonitorTheme.muted)

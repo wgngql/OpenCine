@@ -298,7 +298,7 @@
         }
 
         private func waiting(_ title: String) -> some View {
-            Text(title).font(MonitorTheme.font(11)).foregroundStyle(MonitorTheme.muted)
+            Text(LocalizedStringKey(title)).font(MonitorTheme.font(11)).foregroundStyle(MonitorTheme.muted)
         }
 
         private func fittedScope<Content: View>(size: CGSize, @ViewBuilder content: () -> Content)

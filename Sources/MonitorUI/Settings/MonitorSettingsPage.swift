@@ -86,10 +86,10 @@ public struct MonitorSettingsPage<Rows: View>: View {
                 Circle().fill(isLive ? Color.green : MonitorTheme.faint)
                     .frame(width: 7, height: 7)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(isLive ? "Active link" : "No camera connected")
+                    Text(LocalizedStringKey(isLive ? "Active link" : "No camera connected"))
                         .font(MonitorTheme.font(11.5, weight: .semibold))
                         .foregroundStyle(MonitorTheme.text)
-                    Text(phaseLabel).font(MonitorTheme.font(9))
+                    Text(LocalizedStringKey(phaseLabel)).font(MonitorTheme.font(9))
                         .foregroundStyle(MonitorTheme.muted).lineLimit(1)
                 }
                 Spacer(minLength: 0)
@@ -123,14 +123,14 @@ public struct MonitorSettingsPage<Rows: View>: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(selection.rawValue).font(MonitorTheme.font(17, weight: .semibold))
+                    Text(LocalizedStringKey(selection.rawValue)).font(MonitorTheme.font(17, weight: .semibold))
                         .foregroundStyle(MonitorTheme.text)
-                    Text(selection == .sharing ? (sharingSubtitle ?? selection.subtitle) : selection.subtitle)
+                    Text(LocalizedStringKey(selection == .sharing ? (sharingSubtitle ?? selection.subtitle) : selection.subtitle))
                         .font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
                         .lineLimit(2)
                 }
                 Spacer()
-                Text(selection.pill.uppercased())
+                Text(LocalizedStringKey(selection.pill)).textCase(.uppercase)
                     .font(MonitorTheme.font(10, weight: .bold)).monospacedDigit().kerning(0.6)
                     .foregroundStyle(MonitorTheme.accent)
                     .padding(.horizontal, 10).padding(.vertical, 6)

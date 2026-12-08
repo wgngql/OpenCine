@@ -859,10 +859,10 @@ where Host.ChromeSection == MonitorDisplayChrome.Section, Host.ChromeMode == Mon
         Button { if admitted && recordEnabled { source.request() } } label: {
             MonitorRecordLamp(diameter: layout.record.width, recording: source.recording == true)
         }.buttonStyle(.plain).accessibilityIdentifier("monitor.system.record").disabled(!admitted || !recordEnabled || source.recording == nil)
-            .alert(source.confirmation == true ? "Start recording?" : "Stop recording?",
+            .alert(LocalizedStringKey(source.confirmation == true ? "Start recording?" : "Stop recording?"),
                 isPresented: Binding(get: { source.confirmation != nil }, set: { if !$0 { source.cancel() } })) {
                 Button("Cancel", role: .cancel, action: source.cancel)
-                Button(source.confirmation == true ? "Start" : "Stop") { if admitted && recordEnabled { source.confirm() } }
+                Button(LocalizedStringKey(source.confirmation == true ? "Start" : "Stop")) { if admitted && recordEnabled { source.confirm() } }
             }
     }
     @ViewBuilder private var toolsChrome: some View {
@@ -1094,12 +1094,12 @@ private struct MonitorOperatorLiveBanners<Palette: LiveChromePalette>: View {
                     if notice.progress {
                         ProgressView().controlSize(.large).tint(Palette.text.opacity(0.72))
                     }
-                    Text(notice.title).font(
+                    Text(LocalizedStringKey(notice.title)).font(
                         .system(size: 15, weight: .semibold, design: .monospaced)
                     )
                     .foregroundStyle(Palette.text.opacity(0.72)).multilineTextAlignment(.center)
                     if let detail = notice.detail {
-                        Text(detail).font(MonitorTheme.font(12)).foregroundStyle(Palette.muted)
+                        Text(LocalizedStringKey(detail)).font(MonitorTheme.font(12)).foregroundStyle(Palette.muted)
                             .multilineTextAlignment(.center)
                     }
                 }.padding(.horizontal, 28)
@@ -1120,12 +1120,14 @@ private struct MonitorOperatorLiveBanners<Palette: LiveChromePalette>: View {
                 Text("WAITING FOR LIVE VIEW").font(.system(size: 15, weight: .semibold, design: .monospaced))
                     .foregroundStyle(Palette.text.opacity(0.72))
                 if showVPNHint {
-                    Text(LocalVPNFilter.liveHint).font(MonitorTheme.font(12)).foregroundStyle(Palette.muted)
+                    Text(LocalizedStringKey(LocalVPNFilter.liveHint)).font(MonitorTheme.font(12)).foregroundStyle(Palette.muted)
                         .multilineTextAlignment(.center).padding(.horizontal, 28)
                 }
             }
         }.allowsHitTesting(false).accessibilityElement(children: .combine)
-            .accessibilityLabel(showVPNHint ? "Waiting for live view. \(LocalVPNFilter.liveHint)" : "Waiting for live view")
+            .accessibilityLabel(showVPNHint
+                ? Text("Waiting for live view. ") + Text(LocalizedStringKey(LocalVPNFilter.liveHint))
+                : Text("Waiting for live view"))
             .task(id: Context(camera: camera, waiting: waiting)) {
                 showVPNHint = false
                 guard waiting else { return }

@@ -53,7 +53,7 @@ struct MonitorOperatorTelemetry<Palette: LiveChromePalette>: View {
                 // The landscape layout spaces the gauges for exactly this padded target.
                 .buttonStyle(MonitorTapTargetButtonStyle(minSize: FieldMonitorLayout.minimumTapTarget))
                 .accessibilityLabel(linkLabel)
-                .accessibilityHint(showsFPS ? "Shows signal strength" : "Shows feed frame rate")
+                .accessibilityHint(Text(LocalizedStringKey(showsFPS ? "Shows signal strength" : "Shows feed frame rate")))
                 .accessibilityIdentifier("monitor.telemetry.signal")
             }
             if showsPower {
@@ -142,7 +142,7 @@ private struct MonitorOperatorPowerTelemetry<Palette: LiveChromePalette>: View {
             .opacity(reading.exhausted && pulse ? 0.35 : 1)
             .animation(reading.exhausted ? .easeInOut(duration: 0.6).repeatForever(autoreverses: true) : .default, value: pulse)
             .onAppear { pulse = reading.exhausted }.onChange(of: reading.exhausted) { _, value in pulse = value }
-            .accessibilityLabel(reading.title)
+            .accessibilityLabel(Text(LocalizedStringKey(reading.title)))
             .accessibilityValue(Text(verbatim: MonitorTelemetryValues.batterySpokenValue(percent: reading.percent,
                 bars: reading.bars, barCount: reading.barCount, charging: reading.charging,
                 externalPower: reading.externalPower, exhausted: reading.exhausted) ?? "Unavailable"))

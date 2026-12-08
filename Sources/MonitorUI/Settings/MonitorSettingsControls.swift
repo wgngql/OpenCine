@@ -42,8 +42,10 @@ private struct SettingsMinimumTarget: ViewModifier {
 
 public struct MonitorSettingsHelpBadge: View {
     private let text: String
+    private var localizesText = true
     @State private var showing = false
     public init(text: String) { self.text = text }
+    init(verbatim text: String) { self.text = text; self.localizesText = false }
     public var body: some View {
         Button { showing.toggle() } label: {
             MonitorIcon.info.foregroundStyle(MonitorTheme.faint)
@@ -54,7 +56,8 @@ public struct MonitorSettingsHelpBadge: View {
         .buttonStyle(MonitorSettingsButtonStyle())
         .accessibilityLabel("Help")
         .popover(isPresented: $showing) {
-            Text(text).font(MonitorTheme.font(12)).foregroundStyle(MonitorTheme.text)
+            (localizesText ? Text(LocalizedStringKey(text)) : Text(verbatim: text))
+                .font(MonitorTheme.font(12)).foregroundStyle(MonitorTheme.text)
                 .padding(12).frame(width: 248).fixedSize(horizontal: false, vertical: true)
                 .presentationCompactAdaptation(.popover)
         }
@@ -66,6 +69,7 @@ public struct MonitorSettingsInlineRow<Trailing: View>: View {
     @Environment(\.monitorInspectorHelp) private var inspectorHelp
     private let title: String
     private let help: String?
+    private var localizesText = true
     private let showTopDivider: Bool
     private let stacked: Bool
     private let trailing: Trailing
@@ -76,6 +80,13 @@ public struct MonitorSettingsInlineRow<Trailing: View>: View {
     ) {
         self.title = title; self.help = help; self.showTopDivider = showTopDivider
         self.stacked = stacked; self.trailing = trailing()
+    }
+
+    // Saved camera identities and their supplied details are data, not source keys.
+    init(verbatimTitle: String, help: String? = nil, showTopDivider: Bool = true,
+        @ViewBuilder trailing: () -> Trailing) {
+        self.title = verbatimTitle; self.help = help; self.showTopDivider = showTopDivider
+        self.stacked = false; self.trailing = trailing(); self.localizesText = false
     }
 
     public var body: some View {
@@ -95,7 +106,8 @@ public struct MonitorSettingsInlineRow<Trailing: View>: View {
                 }
             }
             if inspectorHelp == true, let help, !help.isEmpty {
-                Text(help).font(MonitorTheme.font(10)).foregroundStyle(MonitorTheme.muted)
+                (localizesText ? Text(LocalizedStringKey(help)) : Text(verbatim: help))
+                    .font(MonitorTheme.font(10)).foregroundStyle(MonitorTheme.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true).padding(.bottom, 10)
             }
@@ -110,21 +122,26 @@ public struct MonitorSettingsInlineRow<Trailing: View>: View {
     }
     private var labelRow: some View {
         HStack(spacing: 6) {
-            Text(title).font(MonitorTheme.font(CGFloat(MonitorSettingsCardMetrics.rowTitlePointSize), weight: .semibold))
+            (localizesText ? Text(LocalizedStringKey(title)) : Text(verbatim: title))
+                .font(MonitorTheme.font(CGFloat(MonitorSettingsCardMetrics.rowTitlePointSize), weight: .semibold))
                 .foregroundStyle(MonitorTheme.text).lineLimit(stacked ? 2 : 1)
                 .fixedSize(horizontal: !stacked, vertical: true).layoutPriority(1)
                 .accessibilityIdentifier("monitor.settings.row.title")
-            if inspectorHelp == nil, let help { MonitorSettingsHelpBadge(text: help) }
+            if inspectorHelp == nil, let help {
+                if localizesText { MonitorSettingsHelpBadge(text: help) }
+                else { MonitorSettingsHelpBadge(verbatim: help) }
+            }
             if !stacked { Spacer(minLength: 0) }
         }
     }
 }
 
 public struct MonitorSettingsValueText: View {
-    private let value: String
-    public init(value: String) { self.value = value }
+    private let text: Text
+    public init(value: String) { self.text = Text(verbatim: value) }
+    init(localizedValue: String) { self.text = Text(LocalizedStringKey(localizedValue)) }
     public var body: some View {
-        Text(value).font(MonitorTheme.font(12.5, weight: .medium)).monospacedDigit()
+        text.font(MonitorTheme.font(12.5, weight: .medium)).monospacedDigit()
             .foregroundStyle(MonitorTheme.muted).lineLimit(1).minimumScaleFactor(0.7)
     }
 }
@@ -166,7 +183,8 @@ public struct MonitorSettingsSwitchInlineRow: View {
             Button { feedback(); action() } label: { MonitorSettingsSwitchGraphic(isOn: isOn) }
                 .buttonStyle(MonitorSettingsButtonStyle())
                 .accessibilityIdentifier(identifier ?? "")
-                .accessibilityLabel(title).accessibilityValue(isOn ? "On" : "Off")
+                .accessibilityLabel(Text(LocalizedStringKey(title)))
+                .accessibilityValue(Text(LocalizedStringKey(isOn ? "On" : "Off")))
         }
     }
 }
@@ -204,7 +222,7 @@ public struct MonitorSettingsRowCard<Content: View>: View {
         VStack(alignment: .leading, spacing: CGFloat(MonitorSettingsCardMetrics.titleContentGap)) {
             if let title {
                 HStack(alignment: .center, spacing: 8) {
-                    Text(title).font(MonitorTheme.font(CGFloat(MonitorSettingsCardMetrics.titlePointSize), weight: .semibold))
+                    Text(LocalizedStringKey(title)).font(MonitorTheme.font(CGFloat(MonitorSettingsCardMetrics.titlePointSize), weight: .semibold))
                         .foregroundStyle(MonitorTheme.text).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("monitor.settings.card.title")
                     Spacer(minLength: 0)

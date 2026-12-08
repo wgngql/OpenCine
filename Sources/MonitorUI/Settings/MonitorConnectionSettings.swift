@@ -23,7 +23,7 @@ public struct MonitorConnectionSettings: View {
                 MonitorSettingsValueText(value: transport)
             }
             MonitorSettingsInlineRow(title: "Phase", help: phaseHelp) {
-                MonitorSettingsValueText(value: phase)
+                MonitorSettingsValueText(localizedValue: phase)
             }
             if let network {
                 MonitorSettingsInlineRow(title: "Camera Wi-Fi", help: networkHelp) {
@@ -56,12 +56,13 @@ public struct MonitorSavedCameraSettings: View {
         MonitorSettingsRowCard(title: "Your cameras") {
             if cameras.isEmpty {
                 MonitorSettingsInlineRow(title: "Saved", help: emptyHelp, showTopDivider: false) {
-                    MonitorSettingsValueText(value: "None")
+                    MonitorSettingsValueText(localizedValue: "None")
                 }
             } else {
                 MonitorSnapshotRows(Array(cameras.enumerated()), id: \.element.id) { index, camera in
-                    MonitorSettingsInlineRow(title: camera.name, help: camera.detail, showTopDivider: index > 0) {
-                        MonitorSettingsValueText(value: camera.network ?? "Saved")
+                    MonitorSettingsInlineRow(verbatimTitle: camera.name, help: camera.detail, showTopDivider: index > 0) {
+                        if let network = camera.network { MonitorSettingsValueText(value: network) }
+                        else { MonitorSettingsValueText(localizedValue: "Saved") }
                     }
                 }
             }

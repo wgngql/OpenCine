@@ -596,10 +596,10 @@
                     host.commit(.focus(option, label: value), from: .sheet(commonField))
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(CaptureLists.focusTitle(selected))
+                    Text(LocalizedStringKey(CaptureLists.focusTitle(selected)))
                         .font(MonitorTheme.font(11.5, weight: .semibold)).foregroundStyle(
                             MonitorTheme.text)
-                    Text(CaptureLists.focusHelp(selected))
+                    Text(LocalizedStringKey(CaptureLists.focusHelp(selected)))
                         .font(MonitorTheme.font(9.5)).lineSpacing(2).foregroundStyle(
                             MonitorTheme.faint
                         )
@@ -631,7 +631,7 @@
                 Text("Audio controls unavailable").foregroundStyle(MonitorTheme.faint)
             }
             if let audioRefusal {
-                Text(audioRefusal).font(MonitorTheme.font(10)).foregroundStyle(MonitorTheme.faint)
+                Text(LocalizedStringKey(audioRefusal)).font(MonitorTheme.font(10)).foregroundStyle(MonitorTheme.faint)
             }
         }
 

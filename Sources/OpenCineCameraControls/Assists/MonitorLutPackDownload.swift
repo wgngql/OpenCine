@@ -309,7 +309,7 @@ public struct MonitorLutPackFetchError: Error, Equatable, Sendable {
                         .background(MonitorTheme.raised, in: RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.monitorTapTarget)
-                .accessibilityLabel(closeLabel)
+                .accessibilityLabel(Text(LocalizedStringKey(closeLabel)))
                 .padding(.leading, 8)
                 .padding(.top, 4)
             }
@@ -490,7 +490,7 @@ public struct MonitorLutPackFetchError: Error, Equatable, Sendable {
         private func text(
             _ value: String, size: CGFloat, weight: Font.Weight = .regular, color: Color
         ) -> some View {
-            Text(value)
+            Text(LocalizedStringKey(value))
                 .font(MonitorTheme.font(size, weight: weight))
                 .foregroundStyle(color)
                 .multilineTextAlignment(.center)
@@ -501,11 +501,11 @@ public struct MonitorLutPackFetchError: Error, Equatable, Sendable {
             _ title: String, primary: Bool, enabled: Bool = true, perform: @escaping () -> Void
         ) -> some View {
             Button(action: perform) {
-                Text(title).frame(maxWidth: .infinity, minHeight: 45)
+                Text(LocalizedStringKey(title)).frame(maxWidth: .infinity, minHeight: 45)
             }
             .buttonStyle(CameraPageButtonStyle(primary: primary))
             .disabled(!enabled)
-            .accessibilityLabel(title)
+            .accessibilityLabel(Text(LocalizedStringKey(title)))
         }
     }
 

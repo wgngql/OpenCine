@@ -79,7 +79,7 @@ struct MonitorSettingsCameraPresetsCard: View {
     }
 
     private func note(_ text: String) -> some View {
-        Text(text).font(MonitorTheme.font(11)).foregroundStyle(MonitorTheme.muted)
+        Text(LocalizedStringKey(text)).font(MonitorTheme.font(11)).foregroundStyle(MonitorTheme.muted)
             .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
             .padding(.vertical, 8)
     }

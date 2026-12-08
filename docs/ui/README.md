@@ -12,6 +12,20 @@ screens used by the OpenCapture camera apps (OpenPocketCine, OpenInstaCine, Open
 
 The Compose implementation of the same design lives under `Android/` (`monitor-ui`).
 
+## Host-owned Localization
+
+The self-use bilingual candidate resolves semantic SwiftUI labels against the
+host app's main-bundle catalog and locale. Saved camera identities, network
+credentials, filenames and raw values remain verbatim. Preformatted mixed
+data/copy strings retain their original fallback when the boundary is ambiguous.
+No transport, renderer or layout policy is changed by localization.
+
+`MonitorOperatorSettingsConfiguration.withLanguageSelection(options:selection:)`
+optionally adds a two-option native-name picker to System. It owns no preference
+or app-root identity; the host supplies a binding and persists its locale. The
+row is absent by default. The current OpenPocketCine fork supplies English and
+Simplified Chinese; Android and other hosts keep their current behavior.
+
 Module names are the donor's (`MonitorPresentation`, `MonitorUI`) so the first adoption is a
 dependency swap, not an import rename.
 

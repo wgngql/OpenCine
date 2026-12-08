@@ -57,7 +57,7 @@
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(GyroCopy.cancel, action: actions.cancel)
+                        Button(LocalizedStringKey(GyroCopy.cancel), action: actions.cancel)
                             .tint(MonitorTheme.accent)
                             .accessibilityIdentifier("gyro.cancel")
                     }
@@ -74,15 +74,15 @@
 
         private func headerContent(lensHasVRSwitch: Bool?, landscape: Bool) -> some View {
             VStack(alignment: landscape ? .leading : .center, spacing: 8) {
-                Text(GyroCopy.ibisTitle)
+                Text(LocalizedStringKey(GyroCopy.ibisTitle))
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
-                Text(GyroCopy.ibisReason)
+                Text(LocalizedStringKey(GyroCopy.ibisReason))
                     .font(.system(size: 15))
                     .foregroundStyle(GyroPalette.body)
                 if lensHasVRSwitch == true {
-                    Text(GyroCopy.ibisLens)
+                    Text(LocalizedStringKey(GyroCopy.ibisLens))
                         .font(.system(size: 15))
                         .foregroundStyle(GyroPalette.body)
                         .accessibilityIdentifier("gyro.setup.lens")
@@ -117,7 +117,7 @@
                 .frame(width: proxy.size.width, height: proxy.size.height)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(GyroCopy.ibisTitle)
+            .accessibilityLabel(Text(LocalizedStringKey(GyroCopy.ibisTitle)))
             .accessibilityIdentifier("gyro.visual")
         }
     }

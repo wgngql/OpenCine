@@ -98,13 +98,13 @@
                     }
                 }
                 .confirmationDialog(
-                    GyroCopy.deleteTitle, isPresented: deleteDialogBinding, titleVisibility: .visible
+                    LocalizedStringKey(GyroCopy.deleteTitle), isPresented: deleteDialogBinding, titleVisibility: .visible
                 ) {
-                    Button(GyroCopy.delete, role: .destructive) {
+                    Button(LocalizedStringKey(GyroCopy.delete), role: .destructive) {
                         if let id = pendingDelete { actions.delete(id) }
                         pendingDelete = nil
                     }
-                    Button(GyroCopy.cancel, role: .cancel) { pendingDelete = nil }
+                    Button(LocalizedStringKey(GyroCopy.cancel), role: .cancel) { pendingDelete = nil }
                 }
             }
             .preferredColorScheme(.dark)
@@ -117,26 +117,26 @@
         @ToolbarContentBuilder private var toolbar: some ToolbarContent {
             ToolbarItem(placement: .topBarLeading) {
                 if selecting {
-                    Button(GyroCopy.cancel) {
+                    Button(LocalizedStringKey(GyroCopy.cancel)) {
                         selecting = false
                         picked = []
                     }
                     .tint(MonitorTheme.accent)
                     .accessibilityIdentifier("gyro.logs.cancelSelect")
                 } else if !entries.isEmpty {
-                    Button(GyroCopy.select) { selecting = true }
+                    Button(LocalizedStringKey(GyroCopy.select)) { selecting = true }
                         .tint(MonitorTheme.accent)
                         .accessibilityIdentifier("gyro.logs.select")
                 }
             }
             ToolbarItem(placement: .principal) {
-                Text(GyroCopy.logsTitle)
+                Text(LocalizedStringKey(GyroCopy.logsTitle))
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(GyroCopy.done, action: actions.close)
+                Button(LocalizedStringKey(GyroCopy.done), action: actions.close)
                     .fontWeight(.semibold)
                     .tint(MonitorTheme.accent)
                     .accessibilityIdentifier("gyro.logs.done")
@@ -153,7 +153,7 @@
                         .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 }
                 ForEach(sections) { section in
-                    Text(section.title.uppercased())
+                    Text(LocalizedStringKey(section.title)).textCase(.uppercase)
                         .font(.system(size: 12)).tracking(0.8)
                         .foregroundStyle(GyroPalette.overline)
                         .accessibilityAddTraits(.isHeader)
@@ -165,7 +165,7 @@
                             .listRowBackground(Color.clear).listRowSeparator(.hidden)
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 if !entry.active {
-                                    Button(GyroCopy.delete, role: .destructive) {
+                                    Button(LocalizedStringKey(GyroCopy.delete), role: .destructive) {
                                         pendingDelete = entry.id
                                     }
                                 }
@@ -189,7 +189,7 @@
                 Image(systemName: "square.and.arrow.up")
                     .foregroundStyle(GyroPalette.body)
                     .accessibilityHidden(true)
-                Text(GyroCopy.tip)
+                Text(LocalizedStringKey(GyroCopy.tip))
                     .font(.system(size: 14))
                     .foregroundStyle(GyroPalette.body)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -201,7 +201,7 @@
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(GyroCopy.dismissTip)
+                .accessibilityLabel(Text(LocalizedStringKey(GyroCopy.dismissTip)))
                 .accessibilityIdentifier("gyro.logs.tipClose")
             }
             .padding(.vertical, 8).padding(.leading, 12).padding(.trailing, 4)
@@ -264,7 +264,7 @@
             .accessibilityIdentifier("gyro.log.row")
             .accessibilityActions {
                 if !entry.active {
-                    Button(GyroCopy.delete) { pendingDelete = entry.id }
+                    Button(LocalizedStringKey(GyroCopy.delete)) { pendingDelete = entry.id }
                 }
             }
         }
@@ -281,7 +281,7 @@
         }
 
         private var selectionBar: some View {
-            GyroPrimaryButton(GyroCopy.shareCount(picked.count)) {
+            GyroPrimaryButton(localizedTitle: "Share (\(picked.count))") {
                 let ids = sections.flatMap(\.entries).filter { $0.canShare && picked.contains($0.id) }
                     .map(\.id)
                 actions.share(ids)
@@ -309,10 +309,10 @@
                 visual: { EmptyVisual() },
                 header: {
                     VStack(spacing: 8) {
-                        Text(GyroCopy.emptyTitle)
+                        Text(LocalizedStringKey(GyroCopy.emptyTitle))
                             .font(.system(size: 22, weight: .semibold)).foregroundStyle(.white)
                             .accessibilityAddTraits(.isHeader)
-                        Text(GyroCopy.emptyBody)
+                        Text(LocalizedStringKey(GyroCopy.emptyBody))
                             .font(.system(size: 15)).foregroundStyle(GyroPalette.body)
                     }
                     .multilineTextAlignment(.center)
@@ -333,7 +333,7 @@
         var body: some View {
             let tone = GyroStatusTone.badge(status)
             let live = status == .recording
-            Text(GyroCopy.status(status))
+            Text(LocalizedStringKey(GyroCopy.status(status)))
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(live ? Color.white : tone)
                 .padding(.horizontal, 9).padding(.vertical, 4)
@@ -361,7 +361,7 @@
                 .frame(width: proxy.size.width, height: proxy.size.height)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(GyroCopy.emptyTitle)
+            .accessibilityLabel(Text(LocalizedStringKey(GyroCopy.emptyTitle)))
             .accessibilityIdentifier("gyro.visual")
         }
     }

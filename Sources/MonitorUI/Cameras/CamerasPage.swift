@@ -237,7 +237,7 @@
                     .foregroundStyle(accented ? MonitorTheme.accent : MonitorTheme.secondary)
                     .frame(width: glyph, height: glyph)
                 if let title {
-                    Text(title).font(MonitorTheme.font(12.5, weight: .semibold)).fixedSize()
+                    Text(LocalizedStringKey(title)).font(MonitorTheme.font(12.5, weight: .semibold)).fixedSize()
                 }
             }
             .padding(.horizontal, title == nil ? 0 : 11)
@@ -258,8 +258,8 @@
         ) -> some View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline, spacing: 9) {
-                    Text(title).font(MonitorTheme.font(8.5, weight: .bold)).tracking(1.7)
-                    Text(note).font(MonitorTheme.font(9)).tracking(0.9)
+                    Text(LocalizedStringKey(title)).font(MonitorTheme.font(8.5, weight: .bold)).tracking(1.7)
+                    Text(LocalizedStringKey(note)).font(MonitorTheme.font(9)).tracking(0.9)
                 }.foregroundStyle(MonitorTheme.faint)
                 LazyVGrid(
                     columns: Array(
@@ -371,7 +371,7 @@
                         actions.activate(item)
                     } label: {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(item.name).font(MonitorTheme.font(14.5, weight: .semibold))
+                            Text(verbatim: item.name).font(MonitorTheme.font(14.5, weight: .semibold))
                                 .foregroundStyle(.white).lineLimit(1)
                             Text(item.subtitle).font(MonitorTheme.font(9.5)).foregroundStyle(
                                 MonitorTheme.muted
@@ -381,7 +381,7 @@
                         .contentShape(Rectangle())
                     }.buttonStyle(.plain).disabled(busy)
                     if !item.badge.isEmpty {
-                        Text(item.badge).font(MonitorTheme.font(8, weight: .bold)).tracking(1.1)
+                        Text(LocalizedStringKey(item.badge)).font(MonitorTheme.font(8, weight: .bold)).tracking(1.1)
                             .foregroundStyle(
                                 item.isPrimary ? MonitorTheme.accent : MonitorTheme.muted
                             )
@@ -402,7 +402,7 @@
                     ) {
                         MonitorSnapshotRows(item.details) { detail in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(detail.title.uppercased()).font(
+                                Text(LocalizedStringKey(detail.title)).textCase(.uppercase).font(
                                     MonitorTheme.font(8, weight: .bold)
                                 ).tracking(1.2).foregroundStyle(MonitorTheme.faint)
                                 Text(detail.value).font(MonitorTheme.font(10.5, weight: .semibold))
@@ -422,7 +422,7 @@
                 }
                 HStack(spacing: 7) {
                     if item.isBusy, !item.steps.isEmpty {
-                        Text(CameraConnectProgress.caption(item.steps))
+                        CameraConnectProgress.localizedCaption(item.steps)
                             .font(MonitorTheme.font(10.5)).foregroundStyle(MonitorTheme.muted)
                             .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                             .contentTransition(.opacity)
@@ -432,7 +432,7 @@
                     } else if item.isBusy {
                         CameraProgressLabel(title: item.status)
                     } else if item.failure == nil {
-                        Text(item.status).font(MonitorTheme.font(9.5)).foregroundStyle(
+                        Text(LocalizedStringKey(item.status)).font(MonitorTheme.font(9.5)).foregroundStyle(
                             item.isAvailable ? MonitorTheme.muted : MonitorTheme.faint
                         ).lineLimit(2)
                     }
@@ -453,7 +453,7 @@
                     }
                     if let failure = item.failure, !item.isBusy, let act = actions.failureAction {
                         ForEach(failure.actions) { action in
-                            Button(action.title) { act(item, action.id) }
+                            Button(LocalizedStringKey(action.title)) { act(item, action.id) }
                                 .buttonStyle(CameraPageButtonStyle(primary: action.primary))
                                 .disabled(busy)
                         }
@@ -461,14 +461,14 @@
                         Button {
                             if item.isBusy { actions.cancel() } else { actions.activate(item) }
                         } label: {
-                            Text(item.isBusy ? "Cancel" : item.actionTitle)
+                            Text(LocalizedStringKey(item.isBusy ? "Cancel" : item.actionTitle))
                         }
                         .buttonStyle(CameraPageButtonStyle(primary: item.isPrimary && !item.isBusy))
                         .disabled(busy && !item.isBusy)
                         .accessibilityLabel(
                             item.isBusy
-                                ? "Cancel connecting to \(item.name)"
-                                : "\(item.actionTitle) \(item.name)")
+                                ? Text("Cancel connecting to \(item.name)")
+                                : Text(LocalizedStringKey(item.actionTitle)) + Text(verbatim: " \(item.name)"))
                     }
                 }
             }
@@ -541,12 +541,12 @@
             return HStack(alignment: .top, spacing: 12) {
                 MonitorIcon.triangleAlert.frame(width: 20, height: 20).foregroundStyle(warning)
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(failure.title).font(MonitorTheme.font(13.5, weight: .semibold))
-                    Text(failure.message).font(MonitorTheme.font(11.5))
+                    Text(LocalizedStringKey(failure.title)).font(MonitorTheme.font(13.5, weight: .semibold))
+                    Text(LocalizedStringKey(failure.message)).font(MonitorTheme.font(11.5))
                         .foregroundStyle(MonitorTheme.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let link = failure.link, let act = actions.failureAction {
-                        Button(link.title) { act(item, link.id) }
+                        Button(LocalizedStringKey(link.title)) { act(item, link.id) }
                             .font(MonitorTheme.font(12, weight: .semibold))
                             .foregroundStyle(MonitorTheme.accent)
                             .frame(minHeight: 44).contentShape(Rectangle())
@@ -595,6 +595,13 @@
             return step.detail.isEmpty ? step.title : "\(step.title) · \(step.detail)"
         }
 
+        static func localizedCaption(_ steps: [CameraConnectStep]) -> Text {
+            guard let step = steps.first(where: { $0.state == .active })
+                ?? steps.last(where: { $0.state == .done }) else { return Text("Connecting") }
+            let title = Text(LocalizedStringKey(step.title))
+            return step.detail.isEmpty ? title : title + Text(verbatim: " · \(step.detail)")
+        }
+
         private var fraction: Double {
             let done = steps.filter { $0.state == .done }.count
             let active = steps.contains { $0.state == .active } ? 0.5 : 0
@@ -629,7 +636,7 @@
                 }
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Self.caption(steps))
+            .accessibilityLabel(Self.localizedCaption(steps))
             .accessibilityValue("\(Int(fraction * 100)) percent")
         }
     }

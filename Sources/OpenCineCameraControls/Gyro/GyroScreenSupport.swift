@@ -125,14 +125,20 @@
 
     /// A primary button carrying the shared identifier tests count.
     public struct GyroPrimaryButton: View {
-        private let title: String
+        private let title: LocalizedStringKey
         private let identifier: String
         private let action: () -> Void
 
         public init(
             _ title: String, identifier: String = "gyro.primary", action: @escaping () -> Void
         ) {
-            self.title = title
+            self.title = LocalizedStringKey(title)
+            self.identifier = identifier
+            self.action = action
+        }
+
+        init(localizedTitle: LocalizedStringKey, identifier: String = "gyro.primary", action: @escaping () -> Void) {
+            self.title = localizedTitle
             self.identifier = identifier
             self.action = action
         }
@@ -153,7 +159,7 @@
 
         var body: some View {
             Button(action: action) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(tint)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -191,13 +197,17 @@
 
     /// 12 pt uppercase letter-spaced gray line above a title.
     struct GyroOverline: View {
-        let text: String
+        let text: LocalizedStringKey
+
+        init(text: String) { self.text = LocalizedStringKey(text) }
+        init(localizedText: LocalizedStringKey) { self.text = localizedText }
+
         var body: some View {
-            Text(text.uppercased())
+            Text(text).textCase(.uppercase)
                 .font(.system(size: 12, weight: .regular))
                 .tracking(0.8)
                 .foregroundStyle(GyroPalette.overline)
-                .accessibilityLabel(text)
+                .accessibilityLabel(Text(text))
         }
     }
 

@@ -218,7 +218,7 @@
             -> some View
         {
             VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(MonitorTheme.font(9, weight: .bold)).foregroundStyle(
+                Text(LocalizedStringKey(title)).font(MonitorTheme.font(9, weight: .bold)).foregroundStyle(
                     MonitorTheme.muted)
                 content()
             }
@@ -314,15 +314,15 @@
             -> some View
         {
             Button(action: action) {
-                Text(label ?? title)
+                (label.map { Text(verbatim: $0) } ?? Text(LocalizedStringKey(title)))
                     .font(MonitorTheme.font(10.5, weight: .semibold))
                     .foregroundStyle(label == nil ? MonitorTheme.muted : MonitorTheme.text)
                     .frame(maxWidth: .infinity, minHeight: 34)
                     .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
             }
             .buttonStyle(MonitorButtonStyle())
-            .accessibilityLabel(title)
-            .accessibilityValue(label ?? "Any")
+            .accessibilityLabel(Text(LocalizedStringKey(title)))
+            .accessibilityValue(label.map { Text(verbatim: $0) } ?? Text("Any"))
             .accessibilityIdentifier("monitor.media.filter.\(title.lowercased())")
         }
     }

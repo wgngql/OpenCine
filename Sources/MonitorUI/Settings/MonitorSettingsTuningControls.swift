@@ -59,7 +59,7 @@ public struct MonitorSettingsColorDots<Value: Hashable>: View {
                         .overlay(Circle().stroke(color.value == selected ? color.color : border,
                             lineWidth: color.value == selected ? 2 : 1))
                         .frame(width: 44, height: 44).contentShape(Rectangle())
-                }.accessibilityLabel(color.title)
+                }.accessibilityLabel(Text(LocalizedStringKey(color.title)))
             }
         }
     }
@@ -99,7 +99,7 @@ public struct MonitorSettingsFractionControl<Value: Hashable>: View {
                         .frame(maxWidth: .infinity).frame(minWidth: 46, minHeight: 34)
                         .background(active ? selectedFill : Color.clear,
                             in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }.accessibilityLabel(title(option))
+                }.accessibilityLabel(Text(LocalizedStringKey(title(option))))
             }
         }.padding(4)
             .background(background.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))

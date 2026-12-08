@@ -52,7 +52,8 @@ private struct MonitorSettingsNumberPadInput: UIViewRepresentable {
         field.delegate = context.coordinator
         field.text = String(value)
         field.accessibilityValue = String(value)
-        field.inputAccessoryView = context.coordinator.makeDoneBar()
+        field.inputAccessoryView = context.coordinator.makeDoneBar(
+            title: String(localized: "Done", locale: context.environment.locale))
         field.addTarget(
             context.coordinator, action: #selector(Coordinator.editingChanged(_:)),
             for: .editingChanged)
@@ -63,6 +64,8 @@ private struct MonitorSettingsNumberPadInput: UIViewRepresentable {
     func updateUIView(_ field: UITextField, context: Context) {
         context.coordinator.value = $value
         context.coordinator.maximum = maximum
+        (field.inputAccessoryView as? UIToolbar)?.items?.last?.title =
+            String(localized: "Done", locale: context.environment.locale)
         if !field.isFirstResponder, field.text != String(value) {
             field.text = String(value)
             field.accessibilityValue = String(value)
@@ -79,7 +82,7 @@ private struct MonitorSettingsNumberPadInput: UIViewRepresentable {
             self.maximum = maximum
         }
 
-        func makeDoneBar() -> UIToolbar {
+        func makeDoneBar(title: String) -> UIToolbar {
             let bar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 320, height: 44))
             bar.barStyle = .black
             bar.isTranslucent = true
@@ -87,7 +90,7 @@ private struct MonitorSettingsNumberPadInput: UIViewRepresentable {
             bar.items = [
                 UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
                 UIBarButtonItem(
-                    title: MonitorSettingsNumberField.doneTitle,
+                    title: title,
                     style: .done,
                     target: self,
                     action: #selector(done)),
@@ -151,7 +154,7 @@ public struct MonitorSettingsActionPill: View {
                 if let icon {
                     icon.frame(width: 13, height: 13)
                 }
-                Text(title.uppercased())
+                Text(LocalizedStringKey(title)).textCase(.uppercase)
                     .font(MonitorTheme.font(10.5, weight: .bold)).monospacedDigit()
                     .kerning(0.6)
                     .lineLimit(1)
@@ -179,7 +182,7 @@ public struct MonitorSettingsDisplayToggle: View {
     public var body: some View {
         Button(action: action) {
             HStack(spacing: 7) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(MonitorTheme.font( 11.5, weight: .semibold))
                     .foregroundStyle(MonitorTheme.text)
                     .lineLimit(1)

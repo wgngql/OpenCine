@@ -35,14 +35,14 @@ public struct MonitorCacheSettings: View {
             }
             MonitorSettingsInlineRow(title: "Clear Cache", help: clearHelp) {
                 Button(action: clear) {
-                    Text(clearing ? "Clearing…" : "Clear").font(MonitorTheme.font(13, weight: .semibold))
+                    Text(LocalizedStringKey(clearing ? "Clearing…" : "Clear")).font(MonitorTheme.font(13, weight: .semibold))
                         .foregroundStyle(MonitorTheme.recording)
                 }
                 .buttonStyle(MonitorSettingsButtonStyle())
                 .disabled(clearing)
             }
             if let clearSummary {
-                Text(clearSummary).font(MonitorTheme.font(11.5)).foregroundStyle(MonitorTheme.muted)
+                Text(LocalizedStringKey(clearSummary)).font(MonitorTheme.font(11.5)).foregroundStyle(MonitorTheme.muted)
                     .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("monitor.cache.result")
             }
         }

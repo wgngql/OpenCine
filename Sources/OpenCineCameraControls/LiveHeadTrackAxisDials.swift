@@ -47,7 +47,7 @@
                 .padding(.leading, 10)
             }
             .overlay(alignment: .topTrailing) {
-                Text(pose.locked ? "SET" : "IMU")
+                Text(LocalizedStringKey(pose.locked ? "SET" : "IMU"))
                     .font(MonitorTheme.font(9, weight: .semibold))
                     .foregroundStyle(Palette.text.opacity(0.72))
                     .padding(.top, 6)
@@ -59,12 +59,11 @@
             .accessibilityIdentifier("monitor.system.headTrackAxisDials")
         }
 
-        private var accessibilityText: String {
-            var text =
-                "Head yaw \(Int(pose.yawDeg.rounded())) degrees, pitch \(Int(pose.pitchDeg.rounded())) degrees"
+        private var accessibilityText: Text {
+            let text = Text(
+                "Head yaw \(Int(pose.yawDeg.rounded())) degrees, pitch \(Int(pose.pitchDeg.rounded())) degrees")
             if let gy = pose.gimbalYawDeg, let gp = pose.gimbalPitchDeg {
-                text +=
-                    ", gimbal yaw \(Int(gy.rounded())) degrees, pitch \(Int(gp.rounded())) degrees"
+                return text + Text(", gimbal yaw \(Int(gy.rounded())) degrees, pitch \(Int(gp.rounded())) degrees")
             }
             return text
         }
@@ -79,7 +78,7 @@
             gimbalDeg: Double?, gimbalRotationDeg: Double?, forward: Forward
         ) -> some View {
             VStack(spacing: 4) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(MonitorTheme.font(10, weight: .semibold))
                     .foregroundStyle(Palette.text.opacity(0.78))
                 ZStack {
@@ -121,7 +120,7 @@
                 Capsule()
                     .fill(color)
                     .frame(width: 8, height: 3)
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(MonitorTheme.font(9, weight: .semibold))
                     .foregroundStyle(color.opacity(0.86))
             }

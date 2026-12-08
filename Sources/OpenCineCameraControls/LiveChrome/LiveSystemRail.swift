@@ -196,11 +196,11 @@
                     .overlay { plateStroke }
             }
             .buttonStyle(.monitorTapTarget)
-            .accessibilityLabel(isStop ? "Stop head tracking" : "Calibrate Head Lock")
-            .accessibilityHint(
+            .accessibilityLabel(Text(LocalizedStringKey(isStop ? "Stop head tracking" : "Calibrate Head Lock")))
+            .accessibilityHint(Text(LocalizedStringKey(
                 isStop
                     ? "Stops AirPods gimbal tracking" : "Sets the current heading as forward"
-            )
+            )))
             .accessibilityIdentifier("monitor.system.headTrackCalibrate")
         }
 
@@ -242,7 +242,7 @@
                     VStack(spacing: 3) {
                         (aspect == .fill ? MonitorIcon.minimize : MonitorIcon.maximize)
                             .frame(width: 20, height: 20)
-                        Text(aspect == .fill ? "FILL" : "FIT")
+                        Text(LocalizedStringKey(aspect == .fill ? "FILL" : "FIT"))
                             .font(MonitorTheme.font(11, weight: .semibold))
                     }
                     .foregroundStyle(Palette.text)
@@ -258,8 +258,8 @@
                 }
             }
             .buttonStyle(.monitorTapTarget)
-            .accessibilityLabel(aspect == .fill ? "Fit feed in frame" : "Fill frame with feed")
-            .accessibilityValue(aspect == .fill ? "Fill" : "Fit")
+            .accessibilityLabel(Text(LocalizedStringKey(aspect == .fill ? "Fit feed in frame" : "Fill frame with feed")))
+            .accessibilityValue(Text(LocalizedStringKey(aspect == .fill ? "Fill" : "Fit")))
         }
     }
 #endif

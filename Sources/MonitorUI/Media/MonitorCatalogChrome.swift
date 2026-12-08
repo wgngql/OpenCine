@@ -102,7 +102,7 @@
                         in: RoundedRectangle(cornerRadius: 7))
             }
             .buttonStyle(MonitorButtonStyle())
-            .accessibilityLabel(label)
+            .accessibilityLabel(Text(LocalizedStringKey(label)))
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityIdentifier("monitor.media.layout.\(mode.rawValue)")
         }
@@ -159,7 +159,7 @@
             }
             .buttonStyle(MonitorButtonStyle())
             .accessibilityLabel("Filter library")
-            .accessibilityValue(activeCount == 0 ? "Off" : "\(activeCount) active")
+            .accessibilityValue(activeCount == 0 ? Text("Off") : Text("\(activeCount) active"))
             .accessibilityAddTraits(on ? .isSelected : [])
             .accessibilityIdentifier("monitor.media.filter")
         }

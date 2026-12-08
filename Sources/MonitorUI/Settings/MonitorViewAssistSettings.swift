@@ -68,7 +68,7 @@
             precondition(MonitorViewAssistSettings.toolOrder.contains(tool))
             return Self(
                 tool: tool,
-                menu: Text(message)
+                menu: Text(LocalizedStringKey(message))
                     .font(MonitorTheme.font(12)).foregroundStyle(MonitorTheme.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 8),

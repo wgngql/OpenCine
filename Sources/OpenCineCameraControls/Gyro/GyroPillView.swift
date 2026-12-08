@@ -22,7 +22,7 @@
                 Button(action: action) {
                     HStack(spacing: 5) {
                         Image(systemName: alert ? "exclamationmark.triangle" : "waveform")
-                        Text(GyroCopy.pill(state.kind))
+                        Text(LocalizedStringKey(GyroCopy.pill(state.kind)))
                         if state.stabilizationWarning {
                             Circle().fill(GyroPalette.orange).frame(width: 6, height: 6)
                         }
@@ -34,7 +34,8 @@
                 }
                 .buttonStyle(.monitorTapTarget)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(GyroCopy.pillA11y(state.kind, warning: state.stabilizationWarning))
+                .accessibilityLabel(Text(LocalizedStringKey(GyroCopy.pillA11y(state.kind, warning: false)))
+                    + Text(LocalizedStringKey(state.stabilizationWarning ? ". IBIS is still on" : "")))
                 .accessibilityAddTraits(.isButton)
                 .accessibilityIdentifier("gyro.pill")
             }

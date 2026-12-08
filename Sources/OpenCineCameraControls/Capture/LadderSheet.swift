@@ -149,7 +149,7 @@ private extension String {
                     .buttonStyle(MonitorTabButtonStyle())
                     .disabled(!enabled || off)
                     .opacity(off ? 0.35 : 1)
-                    .accessibilityLabel(title)
+                    .accessibilityLabel(Text(LocalizedStringKey(title)))
                     .accessibilityIdentifier("monitor.capture.tab.\(index)")
                     .accessibilityAddTraits(active ? .isSelected : [])
                 }
@@ -162,7 +162,7 @@ private extension String {
 
         @ViewBuilder private func tabLabel(_ title: String, detail: String?, active: Bool) -> some View {
             let label =
-                Text(uppercase ? title.uppercased() : title)
+                Text(LocalizedStringKey(uppercase ? title.uppercased() : title))
                 .font(MonitorTheme.font(11, weight: .semibold))
                 .tracking(0.44)
                 .foregroundStyle(active ? MonitorTheme.edrAccent(gain: hdrGain) : MonitorTheme.edrMuted(gain: hdrGain))
@@ -290,7 +290,7 @@ private extension String {
                         .lineLimit(2)
                 }
                 if let unavailable, !unavailable.isBlank {
-                    Text(unavailable)
+                    Text(LocalizedStringKey(unavailable))
                         .font(MonitorTheme.font(11, weight: .medium))
                         .foregroundStyle(MonitorTheme.edrMuted(gain: hdrGain))
                         .lineLimit(2)
@@ -321,7 +321,7 @@ private extension String {
             HStack(spacing: 8) {
                 MonitorIcon.lock.frame(width: 14, height: 14)
                     .foregroundStyle(MonitorTheme.edrAccent(gain: hdrGain).opacity(0.9))
-                Text(text)
+                Text(LocalizedStringKey(text))
                     .font(MonitorTheme.font(11.5, weight: .medium))
                     .foregroundStyle(MonitorTheme.edrAccent(gain: hdrGain).opacity(0.9))
                     .lineLimit(2)
@@ -427,7 +427,7 @@ private extension String {
                         onCommitted: host.onCommitted)
                 }
             case .unavailable(let message):
-                if let message { Text(message).foregroundStyle(MonitorTheme.muted) }
+                if let message { Text(LocalizedStringKey(message)).foregroundStyle(MonitorTheme.muted) }
             }
         }
 
@@ -532,7 +532,7 @@ private extension String {
                     markedValues: marked, isInteractive: enabled, haptics: haptics,
                     previewPosition: previewPosition, interactionIdentity: interactionIdentity
                 )
-                .accessibilityHint(steps == nil ? "" : stepsHint ?? "")
+                .accessibilityHint(Text(LocalizedStringKey(steps == nil ? "" : stepsHint ?? "")))
                 if let steps {
                     StepButton(step: steps.1, enabled: enabled, onStep: onStep)
                 }
@@ -579,7 +579,7 @@ private extension String {
             .buttonStyle(MonitorButtonStyle())
             .disabled(!live)
             .opacity(live ? 1 : 0.35)
-            .accessibilityLabel(step.description)
+            .accessibilityLabel(Text(LocalizedStringKey(step.description)))
         }
     }
 
@@ -643,7 +643,7 @@ private extension String {
                         )
                         .lineLimit(1)
                     if let help, !help.isBlank {
-                        Text(help)
+                        Text(LocalizedStringKey(help))
                             .font(MonitorTheme.font(11))
                             .foregroundStyle(MonitorTheme.edrMuted(gain: hdrGain))
                     }
@@ -759,7 +759,7 @@ private extension String {
             }
             .buttonStyle(MonitorButtonStyle())
             .disabled(!enabled)
-            .accessibilityLabel(description)
+            .accessibilityLabel(Text(LocalizedStringKey(description)))
         }
 
         private var glassBright: Color {

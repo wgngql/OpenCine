@@ -43,7 +43,7 @@ public struct MonitorLinkHealthScale: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(MonitorTheme.font(13, weight: .semibold))
                 .foregroundStyle(MonitorTheme.text)
             Text(caption)
@@ -80,7 +80,7 @@ public struct MonitorLinkHealthScale: View {
     }
 
     private var marker: some View {
-        Text(bandName)
+        Text(LocalizedStringKey(bandName))
             .font(MonitorTheme.font(9.5, weight: .bold)).monospacedDigit()
             .kerning(0.5)
             .foregroundStyle(bandColor)
@@ -99,7 +99,7 @@ public struct MonitorLinkHealthScale: View {
 
     private func legend(_ name: String, _ sub: String) -> some View {
         HStack(spacing: 4) {
-            Text(name)
+            Text(LocalizedStringKey(name))
                 .font(MonitorTheme.font(10, weight: .semibold))
                 .foregroundStyle(MonitorTheme.muted)
             Text(sub)

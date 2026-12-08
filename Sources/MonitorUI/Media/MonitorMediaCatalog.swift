@@ -340,7 +340,7 @@
                 HStack(spacing: 7) {
                     icon.view(filled: filled).frame(width: iconSize, height: iconSize)
                     if let text {
-                        Text(text).font(MonitorTheme.font(10.5, weight: .semibold)).lineLimit(1)
+                        Text(LocalizedStringKey(text)).font(MonitorTheme.font(10.5, weight: .semibold)).lineLimit(1)
                     }
                 }
                 .foregroundStyle(
@@ -353,7 +353,7 @@
                     active ? MonitorTheme.accent.opacity(0.18) : Color.white.opacity(0.04),
                     in: RoundedRectangle(cornerRadius: 9))
             }
-            .buttonStyle(MonitorButtonStyle()).accessibilityLabel(label)
+            .buttonStyle(MonitorButtonStyle()).accessibilityLabel(Text(LocalizedStringKey(label)))
         }
     }
 

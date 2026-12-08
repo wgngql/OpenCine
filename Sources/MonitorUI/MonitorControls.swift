@@ -62,7 +62,7 @@
                 value.font(MonitorTheme.font(valueSize, weight: .medium))
                     .monospacedDigit().lineLimit(1).minimumScaleFactor(0.65)
                     .foregroundStyle(ink)
-                Text(label).font(
+                Text(LocalizedStringKey(label)).font(
                     MonitorTheme.font(
                         CGFloat(MonitorReadoutTypography.labelSize), weight: .semibold)
                 ).tracking(CGFloat(MonitorReadoutTypography.labelTracking))

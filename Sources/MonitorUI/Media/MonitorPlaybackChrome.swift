@@ -24,7 +24,7 @@
             HStack(spacing: 7) {
                 icon.frame(width: 18, height: 18)
                 if let title {
-                    Text(title).font(MonitorTheme.font(12, weight: .semibold)).tracking(0.4)
+                    Text(LocalizedStringKey(title)).font(MonitorTheme.font(12, weight: .semibold)).tracking(0.4)
                 }
             }
             .foregroundStyle(
@@ -75,7 +75,7 @@
         public var body: some View {
             VStack(spacing: 0) {
                 HStack {
-                    Text(MonitorPlaybackCopy.clipInformationTitle).font(
+                    Text(LocalizedStringKey(MonitorPlaybackCopy.clipInformationTitle)).font(
                         MonitorTheme.font(9, weight: .bold)
                     ).tracking(1.8)
                     Spacer()
@@ -84,7 +84,7 @@
                             .foregroundStyle(MonitorTheme.muted).frame(width: 44, height: 44)
                     }
                     .buttonStyle(MonitorButtonStyle()).accessibilityLabel(
-                        MonitorPlaybackCopy.closeClipInformation)
+                        Text(LocalizedStringKey(MonitorPlaybackCopy.closeClipInformation)))
                 }
                 .padding(.leading, 12).overlay(alignment: .bottom) {
                     Divider().overlay(MonitorTheme.border)
@@ -93,10 +93,10 @@
                     VStack(spacing: 0) {
                         ForEach(rows) { row in
                             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                Text(row.label).font(MonitorTheme.font(11, weight: .semibold))
+                                Text(LocalizedStringKey(row.label)).font(MonitorTheme.font(11, weight: .semibold))
                                     .foregroundStyle(MonitorTheme.muted).fixedSize()
                                 Spacer(minLength: 0)
-                                Text(row.value).font(MonitorTheme.font(11)).foregroundStyle(
+                                Text(verbatim: row.value).font(MonitorTheme.font(11)).foregroundStyle(
                                     MonitorTheme.secondary
                                 )
                                 .multilineTextAlignment(.trailing).textSelection(.enabled)

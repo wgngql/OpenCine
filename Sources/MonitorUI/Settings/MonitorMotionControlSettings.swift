@@ -133,7 +133,7 @@ private struct MotionChoiceControl: View {
     var body: some View {
         let _ = revision
         MonitorSegmentedControl(options: setting.options, selection: selection,
-            compact: true, title: { $0 }, onSelectionFeedback: setting.feedback)
+            compact: true, localizedTitle: { $0 }, onSelectionFeedback: setting.feedback)
             .buttonStyle(MonitorSettingsButtonStyle())
     }
 }
@@ -156,7 +156,7 @@ private struct MotionIntegerSlider: View {
             }), in: Double(setting.range.lowerBound)...Double(setting.range.upperBound), step: 1)
                 .tint(MonitorTheme.accent)
                 .accessibilityIdentifier(identifier)
-                .accessibilityLabel(title)
+                .accessibilityLabel(Text(LocalizedStringKey(title)))
                 .accessibilityValue(label)
             Text(label).font(MonitorTheme.font(12, weight: .medium)).monospacedDigit()
                 .foregroundStyle(MonitorTheme.text)

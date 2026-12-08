@@ -22,7 +22,7 @@ public struct MonitorStarRating: View {
                         .foregroundStyle(level <= stars ? MonitorTheme.accent : MonitorTheme.muted)
                         .frame(width: 44, height: 44)
                 }.buttonStyle(.monitorTapTarget).disabled(!enabled)
-                    .accessibilityLabel(MonitorPlaybackCopy.rate(level))
+                    .accessibilityLabel(level == 1 ? Text("Rate \(level) star") : Text("Rate \(level) stars"))
                     .accessibilityIdentifier("\(identifierPrefix).\(level)")
             }
         }.padding(.horizontal, 4).padding(.vertical, 2).liquidGlass(in: Capsule())

@@ -209,7 +209,8 @@ private struct MonitorOperatorCatalogContent<Payload: Sendable, Thumbnail: View>
             if presentation?.retainsVisibleSelection == true { gallery.retainSelection(admitted: snapshot) }
         }
         .onChange(of: sourceAvailable, initial: true) { _, live in if managesVisibility { library.visibility = live ? .allRecords : .cachedOnly } }
-        .confirmationDialog(gallery.deletionMessage ?? "Delete \(gallery.deleteCount) items from the camera?",
+        .confirmationDialog(gallery.deletionMessage.map { LocalizedStringKey($0) }
+            ?? LocalizedStringKey("Delete \(gallery.deleteCount) items from the camera?"),
             isPresented: Binding(get: { gallery.confirmationPresented }, set: { if !$0 { gallery.cancelDelete(admitted: deleteID) } }),
             titleVisibility: .visible) {
                 Button("Delete", role: .destructive) { gallery.confirmDelete(admitted: deleteID) }
@@ -354,9 +355,9 @@ private struct MonitorOperatorCatalogContent<Payload: Sendable, Thumbnail: View>
         VStack(spacing: 12) {
             if library.fetching { ProgressView().controlSize(.large).tint(MonitorTheme.muted) }
             else { MonitorIcon.film.frame(width: 40, height: 40).foregroundStyle(MonitorTheme.faint) }
-            Text(MonitorMediaGalleryCopy.emptyTitle(fetching: library.fetching, sourceAvailable: sourceAvailable,
+            Text(LocalizedStringKey(MonitorMediaGalleryCopy.emptyTitle(fetching: library.fetching, sourceAvailable: sourceAvailable,
                 hasRecords: !library.records.isEmpty,
-                activeFilterCount: presentation?.activeFilterCount ?? library.activeFilterCount))
+                activeFilterCount: presentation?.activeFilterCount ?? library.activeFilterCount)))
                 .font(MonitorTheme.font(15, weight: .medium)).foregroundStyle(MonitorTheme.muted)
             Text(library.fetching ? (library.fetchedCount == 0 ? "Querying card storage…"
                 : "\(library.fetchedCount) clip\(library.fetchedCount == 1 ? "" : "s") found so far")

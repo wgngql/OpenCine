@@ -55,7 +55,7 @@
                         Button("Close") { host.stopWatching() }
                             .font(MonitorTheme.font(15, weight: .semibold))
                     }
-                    Text(networkInstructions)
+                    Text(LocalizedStringKey(networkInstructions))
                         .font(MonitorTheme.font(13, weight: .regular))
                         .foregroundStyle(StartupColors.muted)
 
@@ -71,7 +71,7 @@
                     case .needsPasscode:
                         passcodePrompt
                     case .failed(let message):
-                        Text(message)
+                        Text(LocalizedStringKey(message))
                             .font(MonitorTheme.font(14, weight: .medium))
                             .foregroundStyle(Host.Palette.rec)
                     case .reconnecting(let attempt, let maximum):

@@ -154,7 +154,7 @@
 
         private var header: some View {
             HStack(spacing: 8) {
-                Text(title).font(MonitorTheme.font(14, weight: .semibold)).foregroundStyle(
+                Text(LocalizedStringKey(title)).font(MonitorTheme.font(14, weight: .semibold)).foregroundStyle(
                     MonitorTheme.text
                 )
                 .lineLimit(1).minimumScaleFactor(0.75)
@@ -171,7 +171,7 @@
                             .frame(width: 44, height: 44).contentShape(Rectangle())
                     }.buttonStyle(MonitorButtonStyle()).padding(.vertical, compactHeader ? -11 : 0)
                     .accessibilityLabel("Show option help")
-                        .accessibilityValue(helpVisible.wrappedValue ? "On" : "Off")
+                        .accessibilityValue(Text(LocalizedStringKey(helpVisible.wrappedValue ? "On" : "Off")))
                 }
                 Button(action: onClose) {
                     MonitorIcon.x.frame(width: 14, height: 14)
@@ -201,7 +201,7 @@
         public var body: some View {
             VStack(alignment: .leading, spacing: 7) {
                 if let title {
-                    Text(title.uppercased())
+                    Text(LocalizedStringKey(title)).textCase(.uppercase)
                         .font(MonitorTheme.font(9, weight: .semibold))
                         .foregroundStyle(MonitorTheme.muted)
                         .accessibilityAddTraits(.isHeader)

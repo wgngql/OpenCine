@@ -143,7 +143,7 @@ public struct MonitorOperatorPhotoScreen<Payload: Sendable, Looks: MonitorLookPr
         .task(id: scopeKey) { await sampleScopes() }
         .onChange(of: model.isCurrent) { _, current in if !current && !model.closing { model.sourceChanged() } }
         .onChange(of: model.library.lifetimeToken) { _, _ in model.sourceChanged() }
-        .confirmationDialog(model.deletionMessage ?? "Delete this photo from the camera?",
+        .confirmationDialog(LocalizedStringKey(model.deletionMessage ?? "Delete this photo from the camera?"),
             isPresented: Binding(get: { model.deleteRequestID != nil }, set: { if !$0 { model.cancelDelete(admitted: deleteID) } }),
             titleVisibility: .visible) {
                 Button("Delete", role: .destructive) { model.confirmDelete(deleteID, operations: operations, completed: finishDeletion) }
@@ -222,7 +222,7 @@ public struct MonitorOperatorPhotoScreen<Payload: Sendable, Looks: MonitorLookPr
                             .foregroundStyle(model.favorite ? MonitorTheme.accent : MonitorTheme.text)
                             .frame(width: 34, height: 34).liquidGlass(in: Circle(), interactive: true)
                     }.buttonStyle(.monitorTapTarget)
-                        .accessibilityLabel(model.favorite ? "Remove from favorites" : "Add to favorites")
+                        .accessibilityLabel(Text(LocalizedStringKey(model.favorite ? "Remove from favorites" : "Add to favorites")))
                     }
                     }
                 }.padding(.bottom, 18 + bottomAccessoryInset + (selectRecord != nil && collection.count > 1 ? 64 : 0))
