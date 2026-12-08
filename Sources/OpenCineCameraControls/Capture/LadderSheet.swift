@@ -162,7 +162,7 @@ private extension String {
 
         @ViewBuilder private func tabLabel(_ title: String, detail: String?, active: Bool) -> some View {
             let label =
-                Text(LocalizedStringKey(uppercase ? title.uppercased() : title))
+                Text(LocalizedStringKey(title)).textCase(uppercase ? .uppercase : nil)
                 .font(MonitorTheme.font(11, weight: .semibold))
                 .tracking(0.44)
                 .foregroundStyle(active ? MonitorTheme.edrAccent(gain: hdrGain) : MonitorTheme.edrMuted(gain: hdrGain))
