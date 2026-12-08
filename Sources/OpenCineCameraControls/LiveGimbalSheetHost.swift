@@ -136,8 +136,13 @@
             let context = interactionContext
             // Only this enum-backed gimbal vocabulary is translated. The drum's generic
             // options and the values sent to the camera remain unchanged.
+            let language = Bundle.preferredLocalizations(
+                from: Bundle.main.localizations, forPreferences: [locale.identifier]).first
+            let translations = language.flatMap { Bundle.main.path(forResource: $0, ofType: "lproj") }
+                .flatMap(Bundle.init(path:)) ?? Bundle.main
             let displayTitle: (T) -> String = {
-                String(localized: String.LocalizationValue(title($0)), locale: locale)
+                let key = title($0)
+                return translations.localizedString(forKey: key, value: key, table: nil)
             }
             return MonitorValueDrum(
                 options: options.map(displayTitle),
